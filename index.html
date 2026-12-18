@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="南投尋茶：依苦、澀、香氣、回甘偏好，找到適合你的南投茶。" />
+  <title>南投尋茶｜個人化茶品推薦</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/brand-mark.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f7f5f0;--paper:#fcfbf7;--ink:#1f2421;--muted:#68716c;
+      --forest:#2e3a34;--forest2:#3e5047;--gold:#c5a059;--amber:#9e5a27;
+      --obsidian:#1e1f1e;--line:rgba(46,58,52,.11);--shadow:0 28px 70px rgba(25,31,28,.10);
+      --soft:0 12px 34px rgba(25,31,28,.06);--r-xl:34px;--r-lg:24px;--r-md:18px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:radial-gradient(circle at 0 0,#fff 0,transparent 34rem),var(--bg);font-family:"Inter","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.72}
+    button,textarea{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+    h1,h2,h3,.brand-main,.serif{font-family:"Cormorant Garamond","Noto Serif TC",serif}
+    .shell{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+    header{position:sticky;top:0;z-index:50;background:rgba(247,245,240,.86);backdrop-filter:blur(18px);border-bottom:1px solid rgba(46,58,52,.05)}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;background:none;border:0;color:inherit;padding:0}
+    .brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;overflow:hidden;background:#d9c2a4;border:1px solid rgba(46,58,52,.08);box-shadow:0 9px 24px rgba(30,35,33,.12)}
+    .brand-mark img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand-main{display:block;font-size:1.12rem;letter-spacing:.08em;font-weight:600;text-align:left}
+    .brand-sub{display:block;font-size:.72rem;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);text-align:left}
+    nav{display:flex;align-items:center;gap:8px}
+    .nav-btn{border:0;background:transparent;color:var(--muted);padding:9px 12px;border-radius:999px;font-size:.9rem;font-weight:600}
+    .nav-btn:hover,.nav-btn.active{color:var(--forest);background:rgba(46,58,52,.06)}
+
+    .view{display:none}.view.active{display:block}
+    .home-view{min-height:calc(100vh - 76px);display:none;align-items:center;padding:36px 0 54px}.home-view.active{display:flex}
+    .hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr .95fr;gap:50px;align-items:center;min-height:620px;padding:58px;border:1px solid rgba(46,58,52,.08);border-radius:42px;background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(248,245,238,.94));box-shadow:var(--shadow)}
+    .hero:before{content:"";position:absolute;inset:18px;border:1px solid rgba(197,160,89,.17);border-radius:31px;pointer-events:none}
+    .hero:after{content:"";position:absolute;width:430px;height:430px;right:-160px;top:-160px;border-radius:50%;background:radial-gradient(circle,rgba(197,160,89,.16),rgba(197,160,89,0));pointer-events:none}
+    .hero-copy,.hero-art{position:relative;z-index:1}
+    .kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}.kicker:before{content:"";width:44px;height:1px;background:var(--gold)}
+    h1{margin:0;font-size:clamp(3.7rem,7vw,6.2rem);font-weight:600;line-height:.94;letter-spacing:-.045em}
+    .hero-cn{display:block;margin-top:18px;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:clamp(1.28rem,2vw,1.72rem);letter-spacing:.08em;font-weight:500;line-height:1.45}
+    .hero-desc{max-width:560px;margin:24px 0 0;color:#525b55;font-size:1rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .btn-main,.btn-ghost,.btn-dark{border:0;border-radius:999px;font-weight:700;transition:.2s ease}
+    .btn-main{padding:14px 26px;color:#fff;background:linear-gradient(135deg,var(--amber),#b87333);box-shadow:0 14px 34px rgba(158,90,39,.24)}
+    .btn-main:hover,.btn-dark:hover{transform:translateY(-2px)}
+    .btn-ghost{padding:13px 24px;background:transparent;color:var(--forest);border:1px solid rgba(46,58,52,.16)}
+    .btn-ghost:hover{background:rgba(46,58,52,.04)}
+
+    .hero-art{width:min(100%,430px);aspect-ratio:507/650;justify-self:center;border-radius:30px;background:#e7d7c3;overflow:hidden;box-shadow:0 24px 52px rgba(71,55,36,.16);border:1px solid rgba(197,160,89,.16)}
+    .hero-art:before{display:none}
+    .hero-art .hero-logo-full{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+    .art-caption{display:none}
+    .hero-logo-plaque{display:none}
+    
+
+    .page{padding:46px 0 88px}
+    .page-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:30px}
+    .back-btn{border:0;background:transparent;color:var(--muted);padding:0;font-weight:600}.back-btn:hover{color:var(--forest)}
+    .eyebrow{margin:0 0 8px;color:var(--gold);font-size:.8rem;font-weight:700;letter-spacing:.21em;text-transform:uppercase}
+    h2{margin:0;font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;line-height:1.08;letter-spacing:-.03em}
+    .page-desc{max-width:600px;margin:12px 0 0;color:var(--muted)}
+
+    .finder-grid{display:grid;grid-template-columns:.78fr 1.22fr;overflow:hidden;border:1px solid var(--line);border-radius:32px;background:var(--paper);box-shadow:var(--shadow)}
+    .finder-aside{padding:34px;background:linear-gradient(180deg,#f1eee7,#f9f7f2);border-right:1px solid var(--line)}
+    .guide-head{display:flex;gap:12px;align-items:flex-start}.guide-seal{flex:0 0 56px;width:56px;height:72px;display:flex;align-items:flex-start;justify-content:center;background:transparent}.guide-seal img{display:block;width:100%;height:100%;object-fit:contain;object-position:center top}.guide-copy{flex:1;min-width:0;padding:15px 17px;border-radius:8px 19px 19px 19px;background:#fff;border:1px solid rgba(46,58,52,.06);box-shadow:var(--soft)}.guide-copy strong{display:block;font-family:"Noto Serif TC",serif;color:var(--forest);margin-bottom:3px}.guide-copy p{margin:0;color:var(--muted);font-size:.92rem}
+    .guide-list{display:grid;gap:13px;margin-top:28px}.guide-item{display:flex;align-items:center;gap:11px;color:var(--muted);font-size:.91rem}.guide-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(197,160,89,.2);background:rgba(197,160,89,.09);color:var(--gold);font-size:.78rem;font-weight:700}
+    .finder-main{padding:36px}label{display:block;margin-bottom:11px;font-family:"Noto Serif TC",serif;font-weight:600;color:var(--forest)}textarea{width:100%;min-height:150px;padding:18px;border-radius:21px;resize:vertical;outline:none;border:1px solid rgba(46,58,52,.13);background:#fff;color:var(--ink);transition:.2s}textarea:focus{border-color:rgba(197,160,89,.45);box-shadow:0 0 0 4px rgba(197,160,89,.08)}textarea::placeholder{color:#8d948f}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 24px}.chip{padding:9px 14px;border-radius:999px;border:1px solid rgba(46,58,52,.12);background:#fff;color:var(--forest);font-size:.88rem;font-weight:600}.chip:hover{border-color:rgba(197,160,89,.4);box-shadow:var(--soft)}.chip.active{color:#fff;background:var(--forest);border-color:var(--forest)}.chip.clear{color:var(--amber);background:#fffaf3;border-color:rgba(184,115,51,.2)}
+    .action-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.btn-dark{min-width:150px;padding:13px 22px;background:linear-gradient(135deg,var(--forest),var(--forest2));color:#fff;box-shadow:0 13px 28px rgba(46,58,52,.20)}.hint{color:var(--muted);font-size:.85rem}.error{display:none;margin-top:17px;padding:14px 16px;border-radius:16px;background:#fff7ec;border:1px solid rgba(184,115,51,.2);color:#75532f}.error.show{display:block}
+
+    .analysis,.results{display:none;margin-top:34px}.analysis.show,.results.show{display:block}
+    .analysis-card{position:relative;overflow:hidden;padding:30px;border-radius:29px;background:linear-gradient(140deg,#27302d,#1d2220);color:#fff;box-shadow:0 26px 60px rgba(19,23,21,.18)}.analysis-card:before{content:"";position:absolute;inset:17px;border:1px solid rgba(197,160,89,.17);border-radius:21px}.analysis-top,.taste-grid,.analysis-note{position:relative;z-index:1}.analysis-top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}.analysis-top h3{margin:0 0 7px;font-family:"Noto Serif TC",serif;font-size:1.45rem;font-weight:600}.analysis-top p{margin:0;color:rgba(255,255,255,.69)}.count{padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.08);color:#f0ece4;font-size:.82rem;white-space:nowrap}.taste-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.taste-item{padding:17px;border-radius:17px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.05)}.taste-label{display:flex;justify-content:space-between;gap:8px;color:rgba(255,255,255,.65);font-size:.82rem;margin-bottom:9px}.taste-value{font-family:"Noto Serif TC",serif;font-size:1.1rem;font-weight:600}.stars{color:#e6c98f;letter-spacing:.06em}.unset{color:rgba(255,255,255,.5)}.analysis-note{display:none;margin-top:15px;padding:13px 15px;border-radius:14px;background:#e8efe9;color:#26372f;font-size:.9rem}.analysis-note.show{display:block}
+
+    .results-head{display:flex;align-items:end;justify-content:space-between;gap:22px;margin:38px 0 20px}.results-head p{margin:0;color:var(--muted);font-size:.91rem}.results-grid{display:grid;grid-template-columns:1.2fr .9fr .9fr;gap:16px}.tea-card{position:relative;overflow:hidden;padding:25px;border-radius:26px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--soft)}.tea-card.winner{padding:29px;background:linear-gradient(145deg,#2b3430,#1d2220);color:#fff;border:0;box-shadow:0 25px 54px rgba(20,23,22,.22)}.tea-card.winner:after{content:"";position:absolute;inset:17px;border:1px solid rgba(197,160,89,.18);border-radius:20px}.rank,.tea-card h3,.meta,.score-row,.flavor-profile,.reason,.detail-btn,.detail{position:relative;z-index:1}.rank{display:inline-flex;padding:6px 10px;border-radius:999px;background:rgba(197,160,89,.12);color:var(--gold);font-size:.76rem;font-weight:700}.winner .rank{background:rgba(255,255,255,.07);color:#edd6ab}.tea-card h3{margin:17px 0 4px;font-family:"Noto Serif TC",serif;font-size:1.45rem;font-weight:600}.winner h3{font-size:1.9rem}.meta{display:flex;flex-wrap:wrap;gap:7px;color:var(--muted);font-size:.83rem}.winner .meta{color:rgba(255,255,255,.67)}.score-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;margin:20px 0 16px}.score{font-family:"Cormorant Garamond",serif;font-size:2.8rem;line-height:1;color:var(--forest);font-weight:600}.winner .score{font-size:3.3rem;color:#eed7ad}.score-label{color:var(--muted);font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.winner .score-label{color:rgba(255,255,255,.55)}.flavor-profile{display:grid;gap:10px;margin:20px 0}.flavor-row{display:grid;grid-template-columns:38px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:.83rem}.flavor-label,.flavor-level{color:var(--muted)}.flavor-level{font-size:.75rem;text-align:right;white-space:nowrap}.flavor-stars{display:inline-flex;white-space:nowrap;letter-spacing:.05em;font-size:1.1rem;line-height:1.3}.flavor-filled{color:#98732e}.flavor-empty{color:#7f8a82}.winner .flavor-label,.winner .flavor-level{color:rgba(255,255,255,.69)}.winner .flavor-filled{color:#ecd4aa}.winner .flavor-empty{color:rgba(255,255,255,.45)}.score.score-equal{font-family:"Noto Serif TC",serif;font-size:1.7rem;line-height:1.3;letter-spacing:.04em}.result-note{margin:0 0 14px;padding:12px 16px;border:1px solid rgba(197,160,89,.22);border-radius:14px;background:rgba(197,160,89,.07);color:var(--forest);font-size:.9rem}.flavor-legend{margin:0 0 18px;color:var(--muted);font-size:.84rem}.reason{margin:16px 0 0;color:var(--muted);font-size:.9rem}.winner .reason{color:rgba(255,255,255,.78)}.detail-btn{margin-top:15px;border:0;background:transparent;color:var(--forest);padding:7px 0;font-weight:700}.winner .detail-btn{color:#ecd4aa}.detail{display:none;margin-top:10px;padding-top:13px;border-top:1px dashed rgba(46,58,52,.15);color:var(--muted);font-size:.88rem}.winner .detail{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.7)}.detail.show{display:block}.reset-row{text-align:center;margin-top:25px}
+
+    .tea-name-line,.tea-cultivar{display:block;white-space:nowrap}.tea-cultivar{font-size:.8em}
+    @media(max-width:360px){.tea-card.winner h3{font-size:1.7rem}}
+    .drinking-note{margin-top:26px;padding:22px 24px;border:1px solid rgba(184,115,51,.22);border-radius:22px;background:#fff7ec;color:#75532f;font-size:.93rem}
+    .drinking-note p{margin:8px 0 0}.drinking-note a{color:inherit;text-underline-offset:3px}.drinking-note .note-sources{font-size:.79rem}
+    .drinking-note .back-btn{margin-top:14px}
+    .results-grid.reference-results{grid-template-columns:repeat(3,minmax(0,1fr))}
+    @media(max-width:980px){.results-grid.reference-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:650px){.results-grid.reference-results{grid-template-columns:1fr}}
+
+    .region-hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:34px;align-items:center;margin-bottom:30px}.region-intro{padding:12px 6px}.region-intro h2{margin-bottom:13px}.region-intro p{color:var(--muted);margin:0 0 22px}.region-pills{display:flex;flex-wrap:wrap;gap:8px}.region-pill{padding:8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--forest);font-size:.82rem;font-weight:600}
+    .map-card{padding:12px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}.map-card img{display:block;width:100%;height:auto;border-radius:18px}
+    .region-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:26px}.region-card{position:relative;overflow:hidden;padding:22px;border-radius:23px;background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:var(--soft)}.region-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--region-color,var(--forest))}.region-card h3{margin:6px 0 12px;font-family:"Noto Serif TC",serif;font-size:1.25rem;font-weight:600}.region-card dl{margin:0;display:grid;gap:10px}.region-card dt{font-size:.76rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.region-card dd{margin:2px 0 0;color:#3f4a44;font-size:.9rem}.region-card .feature{display:inline-flex;margin-top:16px;padding:7px 10px;border-radius:999px;background:rgba(197,160,89,.10);color:#876d3f;font-size:.78rem;font-weight:700}
+
+    footer{padding:26px 0 38px;color:var(--muted);font-size:.8rem}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(46,58,52,.08);padding-top:24px}
+
+    @media(max-width:980px){.hero,.region-hero{grid-template-columns:1fr}.hero{padding:36px 28px}.finder-grid{grid-template-columns:1fr}.finder-aside{border-right:0;border-bottom:1px solid var(--line)}.taste-grid{grid-template-columns:repeat(2,1fr)}.results-grid{grid-template-columns:1fr 1fr}.winner{grid-column:1/-1}.region-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.shell{width:min(100% - 20px,1180px)}nav{display:none}.home-view{padding-top:16px}.hero{border-radius:28px;padding:28px 21px;min-height:auto}.hero-art{min-height:0;width:min(100%,360px)}.hero-actions{flex-direction:column}.btn-main,.btn-ghost{width:100%}.page{padding-top:28px}.page-top{flex-direction:column}.finder-main,.finder-aside,.analysis-card,.tea-card{padding:22px}.taste-grid,.results-grid,.region-grid{grid-template-columns:1fr}.winner{grid-column:auto}.analysis-top,.results-head{flex-direction:column;align-items:flex-start}.region-hero{gap:22px}}
+  
+    /* 文案排版：桌機盡量維持完整句子，避免一句話被切得太碎；手機則自然換行。 */
+    .hero-cn,.hero-desc,.page-desc,.guide-copy p,.reason,.detail,.region-card dd{word-break:keep-all;overflow-wrap:normal}
+    .page-desc{max-width:760px}
+    .hero-desc{max-width:680px}
+    .footer-sep{display:inline-block;margin:0 .45em;color:rgba(46,58,52,.35)}
+    @media (max-width:760px){.hero-desc-break{display:none}.hero-cn,.hero-desc,.page-desc,.guide-copy p,.reason,.detail,.region-card dd{word-break:normal;overflow-wrap:anywhere}}
+
+    /* 嚴選茗家：沿用紙色、森林綠與暖金色，分類只更新場域清單。 */
+    .region-card{display:flex;flex-direction:column;align-items:flex-start}
+    .region-more{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:auto;padding:18px 0 0;border:0;background:transparent;color:var(--forest);font-weight:700}
+    .region-more:hover{color:var(--amber)}
+    .region-more:focus-visible,.place-area-filter:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+    .places-view .page-desc{max-width:780px;word-break:normal;overflow-wrap:anywhere}
+    .places-toolbar{padding:22px 24px;border:1px solid var(--line);border-radius:24px;background:var(--paper);box-shadow:var(--soft)}
+    .places-filters{display:flex;flex-wrap:wrap;gap:10px}
+    .places-areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+    .place-area-filter{min-height:44px;padding:8px 13px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-size:.86rem;font-weight:600}
+    .place-area-filter:hover{background:rgba(46,58,52,.05);color:var(--forest)}
+    .place-area-filter[aria-pressed="true"]{background:rgba(197,160,89,.12);border-color:rgba(197,160,89,.3);color:var(--forest)}
+    .place-filter{min-height:44px;padding:10px 20px;border:1px solid rgba(46,58,52,.15);border-radius:999px;background:transparent;color:var(--forest);font-weight:600;transition:background .2s,color .2s,border-color .2s}
+    .place-filter:hover{background:rgba(46,58,52,.05);border-color:var(--forest)}
+    .place-filter[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#fff}
+    .place-filter:focus-visible,.place-link:focus-visible,.nav-btn:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+    .places-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:26px}
+    .place-card{display:flex;flex-direction:column;min-width:0;padding:26px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:24px;background:var(--paper);box-shadow:var(--soft)}
+    .place-card-top{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;margin-bottom:14px}
+    .place-card-meta{display:grid;gap:5px;min-width:0}
+    .place-logo{display:flex;align-items:center;justify-content:flex-end;flex:0 0 84px;width:84px;height:52px}
+    .place-logo img{display:block;width:100%;height:100%;object-fit:contain;object-position:right center;mix-blend-mode:multiply}
+    .place-area{color:var(--forest);font-size:.83rem;font-weight:700;letter-spacing:.08em}
+    .place-kind{margin:0;color:var(--muted);font-size:.78rem;letter-spacing:.08em}
+    .place-card h3{margin:0;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:1.28rem;font-weight:600;line-height:1.55;word-break:keep-all;overflow-wrap:normal}
+    .place-name-part{display:inline-block;white-space:nowrap}
+    .place-name-line{display:block}
+    .place-english{margin:5px 0 0;color:var(--muted);font-size:.8rem;word-break:normal;overflow-wrap:normal}
+    .place-tags{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+    .place-tag{padding:4px 9px;border:1px solid rgba(197,160,89,.18);border-radius:999px;background:rgba(197,160,89,.08);color:#7b6339;font-size:.74rem}
+    .place-description{margin:0 0 18px;color:#525b55;font-size:.92rem;overflow-wrap:anywhere}
+    .place-facts{display:grid;gap:12px;margin:0 0 22px;font-size:.84rem}
+    .place-facts dt{margin-bottom:3px;color:var(--forest);font-weight:600}
+    .place-facts dd{margin:0;color:var(--muted);overflow-wrap:anywhere}
+    .place-links{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:auto;padding-top:17px;border-top:1px solid var(--line)}
+    .place-link{display:inline-flex;align-items:center;min-height:44px;color:var(--forest);font-size:.85rem;font-weight:700;text-decoration:underline;text-decoration-color:rgba(46,58,52,.25);text-underline-offset:5px}
+    .place-link:hover{color:var(--amber);text-decoration-color:currentColor}
+    .places-note{margin:24px 4px 0;color:var(--muted);font-size:.82rem}
+    .places-empty{grid-column:1/-1;padding:34px;text-align:center;border:1px dashed var(--line);border-radius:24px;color:var(--muted)}
+    @media(max-width:980px){.places-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:820px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;gap:12px;padding:14px 0}header nav{display:flex;width:100%;gap:4px;flex-wrap:wrap}.nav-btn{flex:1;padding:9px 8px;white-space:nowrap}}
+    @media(max-width:650px){.places-grid{grid-template-columns:1fr;gap:16px}.places-toolbar{padding:18px}.place-filter{padding:9px 16px}.place-card{padding:22px}.places-view .page-top{gap:18px}}
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell topbar">
+    <button class="brand" data-route="home" aria-label="返回首頁">
+      <span class="brand-mark"><img src="assets/brand/brand-mark.jpg" alt="南投尋茶 Logo"></span>
+      <span><span class="brand-main">南投尋茶</span><span class="brand-sub">Nantou TeaFinder</span></span>
+    </button>
+    <nav aria-label="主要導覽">
+      <button class="nav-btn active" data-route="home">首頁</button>
+      <button class="nav-btn" data-route="regions">尋訪茶鄉</button>
+      <button class="nav-btn" data-route="finder">開始尋茶</button>
+      <button class="nav-btn" data-route="places">嚴選茗家</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="view home-view active" id="view-home">
+    <div class="shell hero">
+      <div class="hero-copy">
+        <div class="kicker">Nantou TeaFinder</div>
+        <h1>南投尋茶<span class="hero-cn">從你的口感偏好，遇見一杯適合自己的南投茶。</span></h1>
+        <p class="hero-desc">不用先認識茶名，也不必理解繁複茶學。<br class="hero-desc-break">告訴我你的口感偏好，我會從南投代表茶款中，<br class="hero-desc-break">找出最接近你口味的選擇。</p>
+        <div class="hero-actions">
+          <button class="btn-main" data-route="finder">開始尋茶</button>
+          <button class="btn-ghost" data-route="regions">尋訪茶鄉</button>
+          <button class="btn-ghost" data-route="places">嚴選茗家</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img class="hero-logo-full" src="assets/brand/hero-logo.jpg" alt="南投尋茶｜智慧對話推薦 Logo">
+      </div>
+    </div>
+  </section>
+
+  <section class="view page" id="view-finder">
+    <div class="shell">
+      <div class="page-top">
+        <div><p class="eyebrow">Tea Finder</p><h2>開始尋茶</h2><p class="page-desc">描述你喜歡的口感，茶茶小精靈會推薦3款南投合適的茶品給你。</p></div>
+        <button class="back-btn" data-route="home">← 返回首頁</button>
+      </div>
+
+      <div class="finder-grid">
+        <aside class="finder-aside">
+          <div class="guide-head"><div class="guide-seal"><img src="assets/brand/guide-seal.png" alt="茶小精靈"></div><div class="guide-copy"><strong>怎麼說都可以</strong><p>例如：「我不喜歡苦跟澀，希望香氣明顯，而且喝完有回甘。」</p></div></div>
+          <div class="guide-list"><div class="guide-item"><span class="guide-num">1</span><span>輸入口味描述</span></div><div class="guide-item"><span class="guide-num">2</span><span>辨識苦、澀、香氣與回甘</span></div><div class="guide-item"><span class="guide-num">3</span><span>比對南投茶並輸出 Top 3</span></div></div>
+        </aside>
+        <div class="finder-main">
+          <label for="tasteInput">你的口味描述</label>
+          <textarea id="tasteInput" placeholder="例如：我不喜歡苦跟澀，希望香氣明顯，而且喝完有回甘。"></textarea>
+          <div class="chips"><button class="chip" data-key="bitterness" data-value="1">不喜歡苦</button><button class="chip" data-key="astringency" data-value="1">不喜歡澀</button><button class="chip" data-key="aroma" data-value="5">喜歡香氣明顯</button><button class="chip" data-key="aftertaste" data-value="5">喜歡回甘</button><button class="chip clear" id="clearBtn">清除條件</button></div>
+          <div class="action-row"><button class="btn-dark" id="findBtn">幫我找茶</button></div>
+          <div class="error" id="errorCard"></div>
+        </div>
+      </div>
+
+      <div class="drinking-note" id="drinkingNote" role="status" hidden></div>
+      <div class="analysis" id="analysisPanel"><div class="analysis-card"><div class="analysis-top"><div><h3 id="analysisTitle">你的風味偏好</h3><p id="analysisSentence">只依你已提供的條件進行比對。</p></div><div class="count" id="detectedCount">辨識 0 / 4 項</div></div><div class="taste-grid" id="tasteGrid"></div><div class="analysis-note" id="analysisNote"></div></div></div>
+
+      <div class="results" id="resultsPanel"><div class="results-head"><div><p class="eyebrow">Recommendation</p><h2 id="resultsTitle">最適合你的南投茶 Top 3</h2></div><p id="resultsSummary"></p></div><p class="result-note" id="rankingNote" hidden></p><p class="flavor-legend">星星表示風味強弱，不是好壞評分；苦、澀的星星越少，代表程度越低。</p><div class="results-grid" id="resultsGrid"></div><div class="reset-row"><button class="btn-ghost" id="resetBtn">換個口味再試一次</button></div></div>
+    </div>
+  </section>
+
+  <section class="view page" id="view-regions">
+    <div class="shell">
+      <div class="page-top"><div><p class="eyebrow">Nantou Tea Terroir</p><h2>尋訪茶鄉</h2><p class="page-desc">從平地量產茶區到高山茶園，南投不同鄉鎮因海拔、氣候與主要品種，形成多樣的茶風味與地方特色。</p></div><button class="back-btn" data-route="home">← 返回首頁</button></div>
+      <div class="region-hero">
+        <div class="region-intro"><h2>多元茶鄉 ・ 極致風味</h2><p>南投茶產區橫跨平地、丘陵與高山。名間以平地量產茶聞名，鹿谷有凍頂烏龍，竹山以杉林溪茶具代表性，魚池則發展出日月潭紅茶；往信義與仁愛，更能看見高山茶區的風貌。</p><div class="region-pills"><span class="region-pill">南投市</span><span class="region-pill">名間鄉</span><span class="region-pill">竹山鎮</span><span class="region-pill">鹿谷鄉</span><span class="region-pill">水里鄉</span><span class="region-pill">魚池鄉</span><span class="region-pill">信義鄉</span><span class="region-pill">仁愛鄉</span></div></div>
+        <div class="map-card"><img src="assets/brand/region-map.png" alt="南投茶種與茶區分布概況圖"></div>
+      </div>
+      <div class="region-grid" id="regionGrid"></div>
+    </div>
+  </section>
+  <section class="view page places-view" id="view-places" aria-labelledby="placesTitle">
+    <div class="shell">
+      <div class="page-top">
+        <div>
+          <p class="eyebrow">SELECTED TEA PLACES</p>
+          <h2 id="placesTitle">嚴選茗家</h2>
+          <p class="page-desc">從茶園、茶廠到一席好茶，走進南投茶鄉，<br>依照想買茶、喝茶、參觀茶廠或親自體驗製茶的需求，<br>找到適合造訪的下一站。</p>
+        </div>
+        <button class="back-btn" data-route="home">← 返回首頁</button>
+      </div>
+      <div class="places-toolbar">
+        <div class="places-filters" role="group" aria-label="依茶服務篩選場域">
+          <button class="place-filter" type="button" data-place-category="全部" aria-pressed="true" aria-controls="placesGrid">全部</button>
+          <button class="place-filter" type="button" data-place-category="茶葉販售" aria-pressed="false" aria-controls="placesGrid">茶葉販售</button>
+          <button class="place-filter" type="button" data-place-category="品茶空間" aria-pressed="false" aria-controls="placesGrid">品茶空間</button>
+          <button class="place-filter" type="button" data-place-category="觀光茶廠" aria-pressed="false" aria-controls="placesGrid">觀光茶廠</button>
+          <button class="place-filter" type="button" data-place-category="體驗遊程" aria-pressed="false" aria-controls="placesGrid">體驗遊程</button>
+        </div>
+        <div class="places-areas" role="group" aria-label="依茶鄉篩選場域">
+          <button class="place-area-filter" type="button" data-place-area="全部" aria-pressed="true" aria-controls="placesGrid">全部茶鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="南投市" aria-pressed="false" aria-controls="placesGrid">南投市</button>
+          <button class="place-area-filter" type="button" data-place-area="名間鄉" aria-pressed="false" aria-controls="placesGrid">名間鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="竹山鎮" aria-pressed="false" aria-controls="placesGrid">竹山鎮</button>
+          <button class="place-area-filter" type="button" data-place-area="鹿谷鄉" aria-pressed="false" aria-controls="placesGrid">鹿谷鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="水里鄉" aria-pressed="false" aria-controls="placesGrid">水里鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="魚池鄉" aria-pressed="false" aria-controls="placesGrid">魚池鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="信義鄉" aria-pressed="false" aria-controls="placesGrid">信義鄉</button>
+          <button class="place-area-filter" type="button" data-place-area="仁愛鄉" aria-pressed="false" aria-controls="placesGrid">仁愛鄉</button>
+        </div>
+      </div>
+      <div class="places-grid" id="placesGrid"></div>
+      <noscript><p class="places-empty">請啟用 JavaScript，以瀏覽茶場域與使用分類篩選。</p></noscript>
+      <p class="places-note">體驗與導覽請事先確認預約方式，開放與活動內容依各場域最新公告為準。</p>
+    </div>
+  </section>
+</main>
+
+
+<script>
+const teas=[
+{id:"T001",name:"鹿谷凍頂烏龍茶",area:"鹿谷",category:"烏龍茶",bitterness:2,astringency:2,aroma:4,aftertaste:5,description:"鹿谷代表性茶品。傳統凍頂風格重視發酵與焙火，茶湯厚實、香氣沉穩，回甘表現明顯。"},
+{id:"T002",name:"松柏長青茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"名間松柏嶺一帶代表性茶品，整體風格清香順口，適合偏好低苦澀的人。"},
+{id:"T003",name:"金萱烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"以金萱品種製成的清香型烏龍，口感柔順、香氣甜潤，適合怕苦澀的飲茶者。"},
+{id:"T004",name:"四季春烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:5,aftertaste:3,description:"四季春香氣奔放、清新，入口俐落，適合把香氣放在第一順位的人。"},
+{id:"T005",name:"杉林溪烏龍茶",area:"竹山",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"杉林溪茶區位於竹山，茶湯常呈清甜細緻，回甘感明顯。"},
+{id:"T006",name:"玉山烏龍茶",area:"信義",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"信義茶區的高山烏龍風格清醇柔和，香氣與回甘均衡。"},
+{id:"T007",name:"合歡山高冷茶",area:"仁愛",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"仁愛高海拔茶區代表茶款，風格著重清甜、細緻與明顯回甘。"},
+{id:"T008",name:"日月潭紅玉紅茶（臺茶18號）",area:"魚池",category:"紅茶",bitterness:2,astringency:2,aroma:5,aftertaste:4,description:"魚池代表紅茶之一，紅玉具有肉桂、薄荷般特殊香氣，辨識度高。"},
+{id:"T009",name:"日月潭紅韻紅茶（臺茶21號）",area:"魚池",category:"紅茶",bitterness:1,astringency:2,aroma:5,aftertaste:4,description:"紅韻具花果香，茶湯甘甜鮮爽，適合重視明亮香氣的人。"},
+{id:"T010",name:"日月潭阿薩姆紅茶（臺茶8號）",area:"魚池",category:"紅茶",bitterness:3,astringency:3,aroma:4,aftertaste:4,description:"魚池重要紅茶品種之一，茶味存在感較高，香氣與回韻均衡。"}
+];
+// 茶名參考沿用既有茶品的示範風味分數；明確描述與快速選項優先。
+// 紅水烏龍以傳統凍頂風格作相近參考，不與「紅烏龍」混用。
+// 茶類背景：https://www.moa.gov.tw/ws.php?RWD_mode=Y&id=2444926
+const teaReferenceAliases={
+  T001:['鹿谷凍頂烏龍茶','凍頂烏龍茶','凍頂烏龍','凍頂茶','凍頂','紅水烏龍茶','紅水烏龍'],
+  T002:['松柏長青茶','松柏長青'],
+  T003:['金萱烏龍茶','金萱烏龍','金萱茶','金萱','台茶12號'],
+  T004:['四季春烏龍茶','四季春烏龍','四季春茶','四季春'],
+  T005:['杉林溪烏龍茶','杉林溪高山茶','杉林溪茶','杉林溪'],
+  T006:['玉山烏龍茶','玉山高山茶','玉山茶'],
+  T007:['合歡山高冷茶','合歡山烏龍茶','合歡山茶'],
+  T008:['日月潭紅玉紅茶','紅玉紅茶','紅玉茶','紅玉','台茶18號'],
+  T009:['日月潭紅韻紅茶','紅韻紅茶','紅韻茶','紅韻','台茶21號'],
+  T010:['日月潭阿薩姆紅茶','阿薩姆紅茶','阿薩姆','台茶8號']
+};
+const regions=[
+{name:"南投市",varieties:"青心烏龍、金萱、翠玉、四季春",feature:"青山茶",color:"#78845d"},
+{name:"名間鄉",varieties:"金萱（臺茶12號）、四季春、青心烏龍、翠玉",feature:"平地量產茶區",color:"#c89548"},
+{name:"竹山鎮",varieties:"金萱、翠玉、青心烏龍",feature:"杉林溪茶",color:"#8a6847"},
+{name:"鹿谷鄉",varieties:"青心烏龍",feature:"凍頂烏龍茶",color:"#63774c"},
+{name:"水里鄉",varieties:"青心烏龍",feature:"高山烏龍、玉山茶系",color:"#4d7a91"},
+{name:"魚池鄉",varieties:"臺茶18號紅玉、臺茶21號紅韻、臺茶8號",feature:"日月潭紅茶",color:"#c86f45"},
+{name:"信義鄉",varieties:"青心烏龍",feature:"玉山高山茶",color:"#9f5d52"},
+{name:"仁愛鄉",varieties:"青心烏龍",feature:"合歡山／清境／翠峰高山茶",color:"#667c55"}
+];
+const labels={bitterness:"苦度",astringency:"澀度",aroma:"香氣",aftertaste:"回甘"};
+const selectedQuick={};
+const rules={
+bitterness:[{score:5,patterns:[/越苦越好/,/喜歡很苦/,/重苦/]},{score:4,patterns:[/喜歡苦一點/,/可以苦一點/,/偏苦/]},{score:3,patterns:[/一點苦沒關係/,/有點苦沒關係/,/苦沒關係/]},{score:2,patterns:[/不要太苦/,/有點怕苦/,/不太喜歡苦/]},{score:1,patterns:[/不喜歡苦跟澀/,/不喜歡苦和澀/,/不要苦跟澀/,/不要苦和澀/,/怕苦跟澀/,/怕苦和澀/,/不喜歡苦/,/不要苦/,/怕苦/,/不苦/,/不會(?:有)?苦/,/沒有苦味/,/不帶苦味/,/不要有苦/,/不想(?:要|喝)苦/,/不能苦/,/不喜歡濃茶/,/不要濃茶/,/不喝濃茶/,/不喜歡太濃/,/想喝淡一點/,/喜歡淡茶/,/清淡/,/順口/,/柔順/]}],
+astringency:[{score:5,patterns:[/喜歡強烈澀感/,/越澀越好/,/喜歡很澀/]},{score:4,patterns:[/可以澀一點/,/喜歡澀一點/,/偏澀/]},{score:3,patterns:[/一點澀沒關係/,/有點澀沒關係/,/澀沒關係/]},{score:2,patterns:[/不要太澀/,/有點怕澀/,/不太喜歡澀/]},{score:1,patterns:[/不喜歡苦跟澀/,/不喜歡苦和澀/,/不要苦跟澀/,/不要苦和澀/,/怕苦跟澀/,/怕苦和澀/,/不喜歡澀/,/不要澀/,/怕澀/,/不澀/,/不會(?:有)?澀/,/沒有澀(?:味|感)/,/不帶澀味/,/不要有澀/,/不想(?:要|喝)澀/,/不能澀/,/嘴巴不要乾/,/順口/,/柔順/,/滑順/,/不刺激/,/不喜歡濃茶/,/不要濃茶/,/不喜歡太濃/]}],
+aroma:[{score:5,patterns:[/香氣越明顯越好/,/香氣非常明顯/,/喜歡很香/,/要很香/,/超香/,/香氣很重/]},{score:4,patterns:[/香氣明顯/,/喜歡香一點/,/希望香一點/,/比較香/,/茶香明顯/,/香香/]},{score:2,patterns:[/不用太香/,/不要太香/,/淡淡的茶香/,/淡淡茶香/,/茶香淡淡/,/淡淡的香氣/,/香氣淡淡/]},{score:3,patterns:[/有香氣就好/,/有香就好/,/香氣適中/,/茶香會留在嘴巴/,/香氣會留在嘴巴/,/茶香留在嘴巴/,/香氣留在嘴巴/]},{score:1,patterns:[/香氣淡一點/,/不要香/,/不喜歡香/,/不(?:用|想要)香香/]}],
+aftertaste:[{score:1,patterns:[/不在意回甘/,/不要回甘/,/不需要回甘/]},{score:5,patterns:[/喝完很久還.*甜/,/回甘很久/,/很有回甘/,/回甘越強越好/,/回甘很強/]},{score:4,patterns:[/喜歡明顯回甘/,/喜歡回甘/,/回甘明顯/,/回甘多一點/,/然後回甘/,/最後回甘/,/尾韻回甘/,/喝完.*回甘/]},{score:3,patterns:[/希望有回甘/,/要有回甘/,/有回甘/,/喝完會甜/,/回甘/]},{score:2,patterns:[/有一點回甘就好/,/回甘一點就好/]}]
+};
+// 尋茶知識庫：同義詞、茶類範圍、產區與常見提問情境；沿用既有示範感官分數。
+const finderKnowledge={
+  version:'2026-10-20',
+  tasteRules:rules,
+  teaAliases:teaReferenceAliases,
+  colloquialTasteRules:{
+    bitterness:[
+      {score:1,patterns:[/不(?:想|要|愛|喜歡)(?:喝|有|帶)?苦/,/怕(?:苦味|苦苦)/,/沒(?:有)?苦味/,/苦味不要/,/苦味(?:低|少)(?:一點)?/,/不帶苦/,/別太苦/,/口感(?:清淡|清爽)/]},
+      {score:2,patterns:[/不(?:要|用|喜歡|想要)(?:很|太|那麼|這麼|過於)苦/,/苦味淡一點/,/苦一點點(?:就好|可以)/]},
+      {score:3,patterns:[/苦味適中/,/苦度中等/,/苦味可以接受/,/可以接受(?:一點)?苦/,/不是不喜歡苦/]},
+      {score:4,patterns:[/(?:喜歡|想要|想喝|要)(?:帶點|有點)?苦苦/,/苦一點(?:也)?可以/,/苦味明顯/]}
+    ],
+    astringency:[
+      {score:1,patterns:[/不(?:想|要|愛|喜歡)(?:喝|有|帶)?澀/,/怕(?:澀味|澀感|澀澀)/,/沒(?:有)?澀(?:味|感)/,/澀味不要/,/澀(?:味|感)(?:低|少)(?:一點)?/,/不帶澀/,/嘴巴不(?:要|會)乾/,/不要(?:嘴乾|口乾|刮舌|卡喉)/,/不喜歡(?:喝完|入口|喝起來)?(?:嘴巴)?(?:乾乾|乾澀)/,/順順(?:的)?/,/滑滑(?:的)?/]},
+      {score:2,patterns:[/不(?:要|用|喜歡|想要)(?:很|太|那麼|這麼|過於)澀/,/澀感淡一點/,/澀一點點(?:就好|可以)/]},
+      {score:3,patterns:[/澀(?:感|度|味)適中/,/澀度中等/,/澀感可以接受/,/可以接受(?:一點)?澀/]},
+      {score:4,patterns:[/(?:喜歡|想要|想喝|要)(?:帶點|有點)?澀澀/,/澀一點(?:也)?可以/,/澀感明顯/]}
+    ],
+    aroma:[
+      {score:1,patterns:[/不(?:要|用|喜歡|想要|需要)(?:有)?香氣/,/不在意香氣/,/香氣(?:低|少)(?:一點)?/]},
+      {score:2,patterns:[/不(?:要|用|喜歡|想要)(?:很|太|那麼|這麼|過於)香/,/不(?:要|用|喜歡|想要)香氣(?:很重|太重|太濃|太強)/,/香氣(?:輕|淡)一點/,/清清淡淡的香/]},
+      {score:3,patterns:[/有(?:一點)?茶香(?:就好|即可)/,/有香味就好/]},
+      {score:4,patterns:[/聞起來(?:很)?香/,/喝起來(?:很)?香/,/茶香濃郁/,/香味(?:明顯|濃郁)/,/香氣濃郁/,/香一點/,/有茶香/,/有香味/]},
+      {score:5,patterns:[/越香越好/,/香氣強烈/,/香味很重/,/非常香/,/很香很香/]}
+    ],
+    aftertaste:[
+      {score:1,patterns:[/不(?:要|用|喜歡|在意|需要)(?:有)?回甘/,/回甘不重要/]},
+      {score:2,patterns:[/回甘(?:淡|弱|少)一點/,/一點點回甘就好/]},
+      {score:3,patterns:[/喝(?:完|了)(?:嘴巴|口中|嘴裡)?(?:會|有)?(?:甜甜|甘甜)/,/尾韻(?:甜|甘)/,/甘甘的尾韻/]},
+      {score:4,patterns:[/回甘(?:明顯|持久)/,/喝完(?:嘴巴)?(?:還|會)(?:留有)?甜味/,/先苦後甘/,/苦後回甘/]},
+      {score:5,patterns:[/回甘(?:強烈|很持久)/,/甜味留很久/,/尾韻很長/]}
+    ]
+  },
+  teaGroups:[
+    {name:'紅茶',aliases:['紅茶','black tea','日月潭紅茶'],teaIds:['T008','T009','T010']},
+    {name:'烏龍茶',aliases:['烏龍茶','烏龍','青茶','oolong tea','oolong'],teaIds:['T001','T002','T003','T004','T005','T006','T007']},
+    {name:'高山茶',aliases:['高山茶','高冷茶','高山烏龍茶','高山烏龍'],teaIds:['T005','T006','T007']},
+    {name:'綠茶',aliases:['綠茶','green tea','龍井','碧螺春'],teaIds:[]},
+    {name:'白茶',aliases:['白茶','white tea'],teaIds:[]},
+    {name:'普洱茶',aliases:['普洱茶','普洱'],teaIds:[]},
+    {name:'花草茶',aliases:['花草茶','洋甘菊','國寶茶','路易波士','herbal tea'],teaIds:[]},
+    {name:'其他茶類',aliases:['包種茶','東方美人','鐵觀音','紅烏龍','翠玉茶','青山茶','陳年老茶','蜜香貴妃'],teaIds:[]}
+  ],
+  areas:[...regions.map(region=>({name:region.name,aliases:region.name==='南投市'?['南投市']:[region.name,region.name.replace(/[鄉鎮]$/u,''),...(region.name==='魚池鄉'?['日月潭']:[])],teaAreas:[region.name.replace(/[鄉鎮]$/u,'')]})),...['阿里山','梨山','坪林','文山','三峽','花蓮','台東'].map(name=>({name,aliases:[name],teaAreas:[]}))],
+  aromaReferences:[
+    {name:'奶香',patterns:[/奶香|奶油香/],teaIds:['T003'],source:'https://www.moa.gov.tw/faq_view.php?id=19'},
+    {name:'焙火香',patterns:[/焙火(?:香)?|烘焙香|炭焙(?:香)?|烤麵包香/],teaIds:['T001'],source:'https://www.tbrs.gov.tw/ws.php?id=3784&print=Y'},
+    {name:'花果香',patterns:[/花果香|(?<!桂|茉莉|玫瑰)花香|果香/],teaIds:['T009'],source:'https://kmweb.moa.gov.tw/knowledgebase.php?func=2&id=25738&keyword=&type=13234'},
+    {name:'肉桂薄荷香',patterns:[/肉桂香|薄荷香|肉桂味|薄荷味/],teaIds:['T008'],source:'https://kmweb.moa.gov.tw/subject/subject.php?id=7135&print=Y'}
+  ],
+  intents:[
+    {id:'open',patterns:[/沒有(?:特別)?偏好|沒(?:有)?想法|都可以|隨便推薦|隨意推薦|不知道喝什麼|喜歡喝茶|想喝茶|幫我推薦|有什麼推薦|推薦(?:幾|三|3|一)款茶|(?:南投|台灣)(?:有什麼|有哪些|的)?茶|有什麼茶|有哪些茶/],note:'如果還沒有特別偏好，先比較幾款不同風味的茶；也可以從怕不怕苦澀、喜歡哪種香氣開始描述。',examples:['我喜歡喝茶，有什麼推薦？','我沒有特別偏好，都可以']},
+    {id:'beginner',patterns:[/新手|第一次(?:喝|買|接觸)茶|剛開始喝茶|不懂茶|不知道(?:喝|選|買)什麼茶|入門/],note:'剛開始選茶，可以先比較香氣、苦澀與回甘，再告訴我你偏好清淡、順口，還是茶味明顯的口感。',examples:['我不懂茶，第一次喝要選什麼？','我是喝茶新手，想找入門茶']},
+    {id:'gift',patterns:[/送禮|送人|送(?:爸爸|媽媽|長輩|朋友|客戶)|茶禮|禮盒/],note:'送禮可以先考慮收禮人的口味；若不確定喜好，先比較幾款不同風味，再向店家確認禮盒與包裝。',placeCategory:'茶葉販售',examples:['想買茶送爸爸','有適合送禮的茶嗎？']},
+    {id:'shopping',patterns:[/哪裡(?:可以)?(?:買|購買)|哪[家間]買|去哪買|有推薦的(?:茶行|茶店|店家)|茶葉(?:門市|專賣)|買茶(?:葉)?|茶葉哪裡/],note:'可以到「嚴選茗家」依茶鄉與服務分類找店家，實際商品、庫存與售價請向店家確認。',placeCategory:'茶葉販售',examples:['魚池紅茶哪裡買？','鹿谷有推薦的茶行嗎？']},
+    {id:'experience',patterns:[/採茶|揉茶|製茶體驗|茶園導覽|參觀茶廠|茶席體驗|一日茶農|一日製茶師/],note:'茶園、製茶與茶席體驗可到「嚴選茗家」查詢，出發前請向場域確認預約與活動內容。',placeCategory:'體驗遊程',examples:['名間哪裡可以採茶？','想參加一日製茶師']},
+    {id:'price',patterns:[/預算|便宜|平價|價格|價錢|價位|多少錢|\d+(?:元|塊)|一斤多少|一兩多少/],note:'目前沒有商品價格與即時庫存，可先依口味挑茶，再向「嚴選茗家」確認符合預算的商品。',placeCategory:'茶葉販售',examples:['預算500元想買香香的紅茶','一斤茶多少錢？']},
+    {id:'brewing',patterns:[/怎麼泡|如何泡|沖泡方法|冷泡|冰泡|熱泡|泡多久|水溫|泡幾次/],note:'目前比對的是茶款風味，沒有各商品專屬的茶水比例、水溫或冷泡評分；沖泡方式請參考商品說明或詢問店家。',examples:['想找適合冷泡的茶','紅玉要怎麼泡？']},
+    {id:'milkTea',patterns:[/奶茶|加奶|加牛奶|鮮奶茶/],note:'奶香原茶與加牛奶調製的奶茶不同；目前沒有加奶配方或調飲後的風味評分，先提供原茶風味作參考。',examples:['哪款茶可以泡奶茶？','我喜歡加牛奶喝']},
+    {id:'everyday',patterns:[/每天喝|日常喝|上班喝|辦公室|下午茶|配甜點|配蛋糕|解膩|飯後喝/],note:'日常飲用與搭餐也能依喜好選茶；補充怕不怕苦澀、想要多香或多回甘，能更接近你的口味。',examples:['想找辦公室每天喝的茶','配甜點適合什麼茶？']},
+    {id:'sweetness',patterns:[/甜甜的|自然甜|不加糖(?:也)?甜|要甜的|不要加糖|無糖/],note:'這裡介紹的是茶葉原茶風味；自然甜感與回甘不等於加糖，是否加糖或調味請確認商品標示。',examples:['想喝無糖但甜甜的茶','有自然甜的茶嗎？']},
+    {id:'mouthfeel',patterns:[/喝(?:完|了)(?:嘴巴|口中|嘴裡)(?:很|會)?(?:乾|澀)|嘴巴乾乾|口腔乾澀|茶太苦|喝起來太苦|喝起來太澀/],note:'如果想換掉喝過的苦澀口感，可以補充「不要太苦、不澀」等偏好，讓下一款茶更接近你的期待。',examples:['喝完嘴巴乾乾的，有別款茶嗎？','茶太苦了想換一款']},
+    {id:'unmodeledAroma',patterns:[/蜜香|桂花香|茉莉香|玫瑰香|桂圓香/],note:'這個細分香型暫無足夠茶款資料，可以先依苦澀、香氣強弱與回甘比對，再向店家確認實際香氣。',examples:['想找桂花香的茶','有蜜香紅茶嗎？']},
+    {id:'wellness',patterns:[/養胃|護胃|減肥|瘦身|降血糖|降血壓|治療|改善失眠|孕婦|懷孕|小朋友|小孩|兒童/],note:'目前沒有醫療功效或特殊族群適飲資料，無法依疾病、孕期或兒童需求推薦適合飲用的茶；請先向醫療專業人員確認。',examples:['有養胃的茶嗎？','懷孕適合喝什麼茶？']}
+  ]
+};
+// 擴充常見茶名別稱；只指向既有資料，不新增未查證的茶品分數。
+Object.assign(finderKnowledge.teaAliases,{
+  T003:[...teaReferenceAliases.T003,'台茶十二號','12號金萱','金宣茶'],
+  T008:[...teaReferenceAliases.T008,'台茶十八號','18號紅玉','十八號紅玉','紅玉18號'],
+  T009:[...teaReferenceAliases.T009,'台茶二十一號','21號紅韻','二十一號紅韻','紅韻21號'],
+  T010:[...teaReferenceAliases.T010,'台茶八號','8號阿薩姆','八號阿薩姆','阿薩姆8號']
+});
+function route(name,push=true,area='全部',category='全部'){
+  if(!['home','regions','finder','places'].includes(name))name='home';
+  if(name==='places')renderPlaces(category,area);
+  document.querySelectorAll('.view').forEach(view=>view.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(button=>{const active=button.dataset.route===name;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+  if(push)history.pushState({route:name},'',name==='places'?placesHash():'#'+name);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function restoreRouteFromHash(){
+  const [name,query='']=(location.hash||'#home').slice(1).split('?'),params=new URLSearchParams(query);
+  route(name,false,params.get('area')||'全部',params.get('category')||'全部');
+}
+document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>route(b.dataset.route)));
+window.addEventListener('popstate',restoreRouteFromHash);
+function normalizeFinderInput(text){
+  return String(text).normalize('NFKC').replace(/臺/g,'台').replace(/涩/g,'澀').replace(/红/g,'紅').replace(/绿/g,'綠').replace(/乌龙/g,'烏龍').replace(/\s+/g,'').toLowerCase();
+}
+function normalizeText(t){return normalizeFinderInput(t).replace(/[，。！？、,.!?]/g,'')}
+function parseExplicitTaste(text){
+  const n=normalizeText(text),stomachConcern=detectDrinkingContext(text)?.stomach,r={};
+  Object.entries(finderKnowledge.tasteRules).forEach(([key,baseLevels])=>{
+    const matches=[],levels=[...baseLevels,...(finderKnowledge.colloquialTasteRules[key]||[])];
+    for(const level of levels)for(const pattern of level.patterns){
+      if(pattern.source==='不刺激'&&stomachConcern&&!/(?:口感|入口|喝起來)不刺激(?!胃|腸)/.test(n))continue;
+      for(const match of n.matchAll(new RegExp(pattern.source,'gu'))){
+        const prefix=n.slice(Math.max(0,match.index-5),match.index);
+        // 「不喜歡很香」裡的「喜歡很香」不可當成正向偏好。
+        if(level.score>=3&&!/^(?:不|沒|無)/.test(match[0])&&/(?:不|沒|無|別|不要|不用|不想|不喜歡|不需要|不想要)$/.test(prefix))continue;
+        matches.push({score:level.score,start:match.index,end:match.index+match[0].length,length:match[0].length});
+      }
+    }
+    // 完整片語優先於其中的單字；多次表達以較後面的修正為準。
+    const complete=matches.filter(match=>!matches.some(other=>other.start<=match.start&&other.end>=match.end&&other.length>match.length));
+    complete.sort((a,b)=>b.end-a.end||b.length-a.length);
+    if(complete.length)r[key]=complete[0].score;
+  });
+  return {...r,...selectedQuick};
+}
+function entityMentions(text,entries){
+  const mentions=[];
+  for(const entry of entries)for(const alias of entry.aliases){
+    const normalized=normalizeFinderInput(alias);let index=text.indexOf(normalized);
+    while(index!==-1){mentions.push({entry,alias:normalized,index,end:index+normalized.length});index=text.indexOf(normalized,index+normalized.length)}
+  }
+  return mentions.filter(mention=>!mentions.some(other=>other.index<=mention.index&&other.end>=mention.end&&other.alias.length>mention.alias.length));
+}
+function isRejectedMention(text,mention,entries){
+  let prefix=text.slice(0,mention.index).split(/[，。！？,;；!?]|但是|不過|可是|但|改成|改喝/u).pop();
+  const aliases=entries.flatMap(entry=>entry.aliases).sort((a,b)=>b.length-a.length);
+  for(const alias of aliases)prefix=prefix.split(normalizeFinderInput(alias)).join('');
+  prefix=prefix.replace(/[和跟與或、]/g,'');
+  const before=/(?:不(?:太|再|是很)?(?:喜歡|喜愛|愛喝|想喝|喝|要)|不要|別喝|避免|排除|討厭|除了)(?:喝|飲用)?(?:任何|所有)?$/.test(prefix);
+  const after=/^(?:的(?:香氣|口感|味道))?(?:我)?(?:(?:不喜歡|不愛|不喝|不要|討厭)(?!(?:太|很|那麼|這麼|有|會|帶)?(?:苦|澀|香|濃|回甘|嘴巴|口乾|刺激))|喝膩了|以外|之外)/.test(text.slice(mention.end));
+  return before||after;
+}
+function parseEntityPreferences(text,entries){
+  const n=normalizeFinderInput(text),states=new Map();
+  for(const mention of entityMentions(n,entries).sort((a,b)=>a.index-b.index))states.set(mention.entry.name,!isRejectedMention(n,mention,entries));
+  return {preferred:[...states].filter(([,wanted])=>wanted).map(([name])=>name),excluded:[...states].filter(([,wanted])=>!wanted).map(([name])=>name)};
+}
+function maskTeaNames(text){
+  let n=normalizeFinderInput(text);
+  const aliases=[...new Set(Object.values(finderKnowledge.teaAliases).flat())].sort((a,b)=>b.length-a.length);
+  for(const alias of aliases)n=n.split(normalizeFinderInput(alias)).join('');
+  return n;
+}
+// 飲茶情境只用於回應提醒，不推估苦澀偏好、咖啡因含量或胃部耐受度。
+function detectDrinkingContext(text){
+  const n=normalizeText(text);
+  const stomach=/胃(?:部)?(?:痛|疼|不舒服|不適|敏感|不好|脹|悶|灼熱)|腸胃(?:不舒服|不適|敏感|不好)|肚子(?:痛|疼)|腹痛|胃酸|胃食道逆流|傷胃|刺激胃/.test(n);
+  const caffeine=/咖啡(?:因|鹼)|睡不著|失眠|影響睡眠|心悸/.test(n);
+  const night=/晚上|晚間|夜間|夜裡|睡前|半夜|傍晚|睡覺前/.test(n);
+  return stomach||caffeine||night?{stomach,caffeine,night}:null;
+}
+function renderDrinkingNote(context){
+  const note=document.getElementById('drinkingNote'),concern=context.drinkingContext;
+  note.hidden=!concern&&!context.knowledgeNotes?.length;
+  if(note.hidden){note.innerHTML='';return}
+  const paragraphs=[...(context.knowledgeNotes||[])];
+  if(concern?.stomach)paragraphs.unshift('若喝茶後出現胃痛，建議先暫停飲茶；疼痛若反覆發生，請就醫評估。口感柔順、苦澀低，不代表較不會引起胃部不適。');
+  if(concern?.night||concern?.caffeine)paragraphs.push('目前收錄的茶款都含咖啡因，可能影響睡眠；網站沒有各茶款的咖啡因實測資料，無法判定哪款較適合晚上喝，也不能提供無咖啡因茶款。');
+  if(concern)paragraphs.push('下方僅供認識茶款風味，無法判斷健康適合度，也不是醫療建議。');
+  note.innerHTML=`<strong>${concern?'先回應你的飲茶困擾':'回應你的選茶需求'}</strong>`+paragraphs.map(p=>`<p>${escapePlaceText(p)}</p>`).join('')+(concern&&(concern.stomach||concern.night||concern.caffeine)?'<p class="note-sources">參考：<a href="https://www.nhs.uk/symptoms/stomach-ache/" target="_blank" rel="noopener noreferrer">NHS 胃痛資訊</a>・<a href="https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much" target="_blank" rel="noopener noreferrer">FDA 咖啡因資訊</a></p>':'')+(context.placeIntent?'<button class="back-btn" type="button" id="finderPlacesBtn">查看嚴選茗家 →</button>':'');
+  if(context.placeIntent)document.getElementById('finderPlacesBtn').addEventListener('click',()=>route('places',true,context.placeIntent.area,context.placeIntent.category));
+}
+function parseTeaCategories(text){
+  const groups=parseEntityPreferences(maskTeaNames(text),finderKnowledge.teaGroups);
+  return {preferredCategories:groups.preferred.filter(name=>['紅茶','烏龍茶'].includes(name)),excludedCategories:groups.excluded.filter(name=>['紅茶','烏龍茶'].includes(name)),preferredTeaGroups:groups.preferred,excludedTeaGroups:groups.excluded};
+}
+function teaCandidates(context={}){
+  if(context.caffeineFreeRequired)return [];
+  const excluded=context.excludedTeaIds||[],preferred=context.preferredCategories||[],excludedCategories=context.excludedCategories||[];
+  const wantedGroups=(context.preferredTeaGroups||[]).map(name=>finderKnowledge.teaGroups.find(group=>group.name===name)).filter(Boolean);
+  const rejectedGroups=(context.excludedTeaGroups||[]).map(name=>finderKnowledge.teaGroups.find(group=>group.name===name)).filter(Boolean);
+  return teas.filter(tea=>!excluded.includes(tea.id)&&!(context.rejectedAromaIds||[]).includes(tea.id)&&(!(context.requiredAromaIds||[]).length||context.requiredAromaIds.includes(tea.id))&&!excludedCategories.includes(tea.category)&&(wantedGroups.length?wantedGroups.some(group=>group.teaIds.includes(tea.id)):(!preferred.length||preferred.includes(tea.category)))&&!rejectedGroups.some(group=>group.teaIds.includes(tea.id))&&(!(context.preferredAreas||[]).length||context.preferredAreas.some(name=>finderKnowledge.areas.find(area=>area.name===name)?.teaAreas.includes(tea.area)))&&!(context.excludedAreas||[]).some(name=>finderKnowledge.areas.find(area=>area.name===name)?.teaAreas.includes(tea.area)));
+}
+function analyzePreference(text){
+  const n=normalizeFinderInput(text),entries=teas.map(tea=>({name:tea.id,aliases:finderKnowledge.teaAliases[tea.id]})),references=[],rejected=[];
+  const mentions=entityMentions(n,entries);
+  for(const tea of teas){
+    const mention=mentions.filter(item=>item.entry.name===tea.id).sort((a,b)=>b.index-a.index||b.alias.length-a.alias.length)[0];
+    if(!mention)continue;
+    if(isRejectedMention(n,mention,entries)){rejected.push(tea.id);continue}
+    references.push({tea,name:mention.alias.includes('紅水烏龍')?'紅水烏龍':tea.name});
+  }
+  const explicitProfile=parseExplicitTaste(text),profile={...explicitProfile},inferredKeys=[];
+  if(references.length)for(const key of Object.keys(labels)){
+    if(profile[key]!==undefined)continue;
+    profile[key]=Math.round(references.reduce((sum,reference)=>sum+reference.tea[key],0)/references.length);
+    inferredKeys.push(key);
+  }
+  const wantsOther=/其他|別款|別的|不同(?:的)?茶|換(?:一款|款|個口味)|換口味|以外|之外|除了|喝膩/.test(n);
+  const excludedTeaIds=[...new Set([...rejected,...(wantsOther?references.map(reference=>reference.tea.id):[])])];
+  const categories=parseTeaCategories(text),areas=parseEntityPreferences(maskTeaNames(text),finderKnowledge.areas);
+  const intents=finderKnowledge.intents.filter(intent=>intent.patterns.some(pattern=>pattern.test(n)));
+  const drinkingContext=detectDrinkingContext(text)||(intents.some(intent=>intent.id==='wellness')?{stomach:false,caffeine:false,night:false,medicalPurpose:true}:null);
+  const caffeineFreeRequired=parseEntityPreferences(n,[{name:'無咖啡因',aliases:['無咖啡因','零咖啡因','不含咖啡因']}]).preferred.length>0;
+  const explanatoryIntents=intents.filter(intent=>!(intent.id==='open'&&intents.length>1)&&!(intent.id==='shopping'&&intents.some(other=>['gift','price','experience'].includes(other.id))));
+  const knowledgeNotes=explanatoryIntents.map(intent=>intent.note),aromaReferenceIds=[],rejectedAromaIds=[];
+  const aromaEntries=finderKnowledge.aromaReferences.map(direction=>({name:direction.name,aliases:[...new Set(direction.patterns.flatMap(pattern=>[...n.matchAll(new RegExp(pattern.source,'gu'))].map(match=>match[0])))]}));
+  const aromas=parseEntityPreferences(n,aromaEntries);
+  for(const direction of finderKnowledge.aromaReferences){
+    if(aromas.preferred.includes(direction.name)){
+      aromaReferenceIds.push(...direction.teaIds);
+      knowledgeNotes.push(`「${direction.name}」可先參考${direction.teaIds.map(id=>teas.find(tea=>tea.id===id).name).join('、')}的典型風味；實際香氣仍依原料、製程與沖泡而異。`);
+    }
+    if(aromas.excluded.includes(direction.name))rejectedAromaIds.push(...direction.teaIds);
+  }
+  const missingGroups=categories.preferredTeaGroups.filter(name=>!finderKnowledge.teaGroups.find(group=>group.name===name)?.teaIds.length);
+  if(missingGroups.length)knowledgeNotes.push(`目前推薦清單尚未收錄「${missingGroups.join('、')}」，可以改選已收錄的茶類，或到嚴選茗家詢問。`);
+  const missingAreas=areas.preferred.filter(name=>!teas.some(tea=>finderKnowledge.areas.find(area=>area.name===name)?.teaAreas.includes(tea.area)));
+  if(missingAreas.length)knowledgeNotes.push(`目前推薦清單尚未收錄「${missingAreas.join('、')}」對應的茶品；嚴選茗家則整理南投縣的茶相關場域。`);
+  const placeIntent=intents.find(intent=>intent.id==='experience')||intents.find(intent=>intent.placeCategory)||null;
+  const hasKnowledge=Boolean(intents.length||categories.preferredTeaGroups.length||categories.excludedTeaGroups.length||areas.preferred.length||areas.excluded.length||aromas.preferred.length||aromas.excluded.length||excludedTeaIds.length);
+  const referenceOnly=Boolean(!Object.keys(profile).length&&(drinkingContext||hasKnowledge));
+  const requiredAromaIds=/(?:只要|只喝|一定要|必須|限定)[^，。；！？!?]{0,12}(?:奶香|奶油香|焙火香|烘焙香|炭焙香|花香|果香|花果香|肉桂香|薄荷香)/.test(n)?[...new Set(aromaReferenceIds)]:[];
+  const context={profile,explicitProfile,inferredKeys,referenceNames:references.map(reference=>reference.name),excludedTeaIds,drinkingContext,referenceOnly,caffeineFreeRequired,...categories,preferredAreas:areas.preferred,excludedAreas:areas.excluded,knowledgeNotes:[...new Set(knowledgeNotes)],aromaReferenceIds:[...new Set(aromaReferenceIds)],rejectedAromaIds:[...new Set(rejectedAromaIds)],requiredAromaIds,placeIntent:placeIntent?{category:placeIntent.placeCategory,area:areas.preferred.find(name=>regions.some(region=>region.name===name))||'全部'}:null};
+  if(aromaReferenceIds.length&&!teaCandidates(context).some(tea=>aromaReferenceIds.includes(tea.id)))context.knowledgeNotes.push('目前所選茶類或茶鄉沒有這個香型的對應紀錄；若未限定香型，下方會依其餘條件提供風味參考。');
+  return context;
+}
+function parseText(text){return analyzePreference(text).profile}
+function similarity(p,t,context={}){
+  const keys=Object.keys(labels).filter(key=>Number.isFinite(p[key]));
+  if(!keys.length)return 0;
+  // 加權均方根差距：明確偏好優先於茶名推估；低苦澀需求加重權重。
+  // 平方差讓單項大幅偏離比多項輕微偏離有更大影響；未提供項目不補值。
+  let weightedSquares=0,totalWeight=0;
+  for(const key of keys){
+    const inferred=context.inferredKeys?.includes(key);
+    const weight=(inferred?0.5:1)*(['bitterness','astringency'].includes(key)&&p[key]<=2?2:1);
+    weightedSquares+=weight*(p[key]-t[key])**2;
+    totalWeight+=weight;
+  }
+  return Math.round(Math.max(0,Math.min(1,1-Math.sqrt(weightedSquares/totalWeight)/4))*100);
+}
+function stars(v){return v?'★'.repeat(v)+'☆'.repeat(5-v):'☆☆☆☆☆'}
+function levelText(v){return ['', '很低','偏低','中等','偏高','很高'][v]||'尚未設定'}
+function profileName(p){const a=[];if(p.bitterness!==undefined&&p.bitterness<=2)a.push('低苦');if(p.astringency!==undefined&&p.astringency<=2)a.push('低澀');if(p.aroma!==undefined&&p.aroma>=4)a.push('重香');if(p.aftertaste!==undefined&&p.aftertaste>=4)a.push('回甘');return a.length?a.join('・')+'型':'風味導向型'}
+function reasonFor(t,p,context={}){
+  const reasons=[];
+  if(context.aromaReferenceIds?.includes(t.id))reasons.push('可作為所選香型的風味參考');
+  for(const [key,label] of Object.entries(labels)){
+    if(p[key]===undefined)continue;
+    if(t[key]===p[key])reasons.push(`${label}符合偏好`);
+    else if(['bitterness','astringency'].includes(key)&&p[key]<=2&&t[key]>p[key])reasons.push(`${label}比你的偏好明顯`);
+    else if(p[key]<=2&&t[key]>p[key])reasons.push(`${label}比你的偏好強`);
+    else reasons.push(`${label}${Math.abs(t[key]-p[key])<=1?'接近偏好':'與偏好有落差'}`);
+  }
+  return '推薦原因：'+reasons.slice(0,3).join('、')+'。';
+}
+function selectionScope(context){
+  const groups=context.preferredTeaGroups||context.preferredCategories||[],excluded=context.excludedTeaGroups||context.excludedCategories||[],parts=[];
+  if(groups.length)parts.push(`茶類限定「${groups.join('、')}」`);
+  if(excluded.length)parts.push(`已排除「${excluded.join('、')}」`);
+  if(context.preferredAreas?.length)parts.push(`茶鄉限定「${context.preferredAreas.join('、')}」`);
+  if(context.excludedAreas?.length)parts.push(`已排除茶鄉「${context.excludedAreas.join('、')}」`);
+  return parts.length?parts.join('；')+'。':'';
+}
+function renderAnalysis(p,context={}){
+  const inferredKeys=context.inferredKeys||[],referenceNames=context.referenceNames||[];
+  const categoryNote=selectionScope(context);
+  document.getElementById('analysisTitle').textContent=context.referenceOnly?'先認識茶款風味':'你的風味偏好';
+  document.getElementById('tasteGrid').style.display=context.referenceOnly?'none':'';
+  document.getElementById('tasteGrid').innerHTML=Object.keys(labels).map(key=>{
+    const value=p[key],inferred=inferredKeys.includes(key);
+    return `<div class="taste-item"><div class="taste-label"><span>${labels[key]}</span><span>${inferred?'參考':''}</span></div><div class="taste-value ${value?'':'unset'}">${value?levelText(value):'尚未設定'}</div><div class="stars" role="img" aria-label="${labels[key]}：${value?levelText(value):'尚未設定'}">${value?stars(value):'—'}</div></div>`;
+  }).join('');
+  document.getElementById('detectedCount').textContent=context.referenceOnly?'風味介紹':inferredKeys.length?`提供 ${Object.keys(context.explicitProfile).length} · 參考 ${inferredKeys.length} 項`:`辨識 ${Object.keys(p).length} / 4 項`;
+  document.getElementById('analysisSentence').textContent=categoryNote+(context.referenceOnly?'先依你提供的需求整理茶款風味參考；也可以補充喜歡的香氣、苦澀或回甘，進一步比對。':referenceNames.length?`以「${referenceNames.join('、')}」為風味參考，尋找相近的南投茶。`:`目前判斷你的偏好屬於「${profileName(p)}」。`);
+  const note=document.getElementById('analysisNote');
+  note.textContent=inferredKeys.length?'標示「參考」的項目是依喜歡的茶推估的風味方向；你可以補充苦、澀、香氣或回甘偏好來調整。':'';
+  note.classList.toggle('show',inferredKeys.length>0);
+  document.getElementById('analysisPanel').classList.add('show');
+}
+function flavorRow(label,value){return `<div class="flavor-row"><span class="flavor-label">${label}</span><span class="flavor-stars" role="img" aria-label="${label}：${levelText(value)}，五顆星中${value}顆"><span aria-hidden="true" class="flavor-filled">${'★'.repeat(value)}</span><span aria-hidden="true" class="flavor-empty">${'☆'.repeat(5-value)}</span></span><span class="flavor-level">${levelText(value)}</span></div>`}
+function teaCardTitle(name){
+  const parts=name.match(/^(.*?)(（[^）]+）)$/);
+  return `<span class="tea-name-line">${escapePlaceText(parts?parts[1]:name)}</span>${parts?`<span class="tea-cultivar">${escapePlaceText(parts[2])}</span>`:''}`;
+}
+function renderResults(p,context={}){
+  const candidates=teaCandidates(context);
+  const categoryNote=selectionScope(context);
+  const referenceOnly=Boolean(context.referenceOnly),referenceIds=['T001','T003','T008'];
+  // 情境提問未含口味條件時，展示固定的不同風味範例；不做健康排序或虛構匹配分數。
+  const examples=[...[...(context.aromaReferenceIds||[]),...referenceIds].map(id=>candidates.find(tea=>tea.id===id)).filter(Boolean),...candidates];
+  const scored=referenceOnly?[]:candidates.map(t=>({...t,match:similarity(p,t,context),aromaMatch:context.aromaReferenceIds?.includes(t.id)?1:0})).sort((a,b)=>b.match-a.match||b.aromaMatch-a.aromaMatch||a.id.localeCompare(b.id));
+  const ranked=referenceOnly?examples.filter((tea,index,all)=>all.findIndex(item=>item.id===tea.id)===index).slice(0,3):scored.slice(0,3).map(tea=>({...tea,rank:scored.filter(other=>other.match>tea.match).length+1,tied:scored.filter(other=>other.match===tea.match).length>1}));
+  const equalMatches=!referenceOnly&&ranked.length>1&&ranked.every(tea=>tea.match===ranked[0].match);
+  const hasTies=!referenceOnly&&ranked.some(tea=>tea.tied);
+  document.getElementById('resultsTitle').textContent=referenceOnly?`${ranked.length===3?'三':ranked.length}款南投茶的風味參考`:`${context.drinkingContext?'依口味比對的':'最適合你的'}南投茶 Top ${ranked.length}`;
+  document.getElementById('resultsSummary').textContent=categoryNote+(referenceOnly?(context.drinkingContext?'以下為茶款風味介紹，未依胃部耐受度或咖啡因含量排序。':'先介紹符合茶類條件的茶款，補充口味後可進一步比對。'):context.drinkingContext?'僅依茶名與口味偏好比對，不代表健康適合度。':context.inferredKeys?.length?`依茶名參考與已提供的偏好，比對 ${candidates.length} 款南投茶。`:`以 ${Object.keys(p).length} 項偏好條件，比對 ${candidates.length} 款南投茶。`);
+  const grid=document.getElementById('resultsGrid');
+  const rankingNote=document.getElementById('rankingNote');
+  rankingNote.hidden=!hasTies;
+  rankingNote.textContent=equalMatches?`這${ranked.length===3?'三':ranked.length}款茶在目前口味條件下同等符合（${ranked[0].match}%），可透過下方星等比較其他風味。`:hasTies?'同分茶款以並列方式呈現，可透過星等與茶款介紹比較風味差異。':'';
+  grid.classList.toggle('reference-results',Boolean(referenceOnly||ranked[0]?.tied));
+  grid.innerHTML=ranked.map((t,i)=>`<article class="tea-card ${!referenceOnly&&i===0&&!t.tied?'winner':''}">
+    <div class="rank">${referenceOnly?'風味參考':t.tied?(t.rank===1?'並列首選':`並列第 ${t.rank} 名`):context.drinkingContext?(i===0?'風味首選':'風味推薦 '+t.rank):(t.rank===1?'第一推薦':'TOP '+t.rank)}</div>
+    <h3>${teaCardTitle(t.name)}</h3>
+    <div class="meta"><span>南投・${t.area}</span><span>｜</span><span>${t.category}</span></div>
+    ${referenceOnly?'':`<div class="score-row"><span class="score ${equalMatches?'score-equal':''}">${equalMatches?'同等符合':t.match+'%'}</span><span class="score-label">風味符合度</span></div>`}
+    <div class="flavor-profile">${flavorRow('苦度',t.bitterness)}${flavorRow('澀度',t.astringency)}${flavorRow('香氣',t.aroma)}${flavorRow('回甘',t.aftertaste)}</div>
+    <p class="reason">${referenceOnly?t.description:reasonFor(t,p,context)}</p>
+    <button class="detail-btn" data-detail="detail-${t.id}">查看茶款介紹 ＋</button><div class="detail" id="detail-${t.id}">${t.description}</div>
+  </article>`).join('');
+  document.querySelectorAll('.detail-btn').forEach(b=>b.addEventListener('click',()=>{const d=document.getElementById(b.dataset.detail),o=d.classList.toggle('show');b.textContent=o?'收起介紹 −':'查看茶款介紹 ＋'}));
+  document.getElementById('resultsPanel').classList.add('show');
+}
+function runMatch(){
+  const context=analyzePreference(document.getElementById('tasteInput').value),p=context.profile,e=document.getElementById('errorCard');
+  renderDrinkingNote(context);
+  let message='';
+  if(!Object.keys(p).length&&!context.referenceOnly)message='目前還抓不到足夠的口感線索。你可以描述苦、澀、香氣或回甘，也可以說喜歡的茶，例如「我喜歡紅水烏龍，想試試其他茶」。';
+  else if(!teaCandidates(context).length)message=context.caffeineFreeRequired?'目前收錄的茶款皆含咖啡因，沒有符合「無咖啡因」條件的茶款。可向店家確認其他飲品的成分與標示。':'目前推薦清單沒有符合茶類、茶鄉、限定香型與排除條件的茶款。請調整條件，讓茶茶小精靈再幫你找茶。';
+  if(message){e.textContent=message;e.classList.add('show');document.getElementById('analysisPanel').classList.remove('show');document.getElementById('resultsPanel').classList.remove('show');return}
+  e.classList.remove('show');renderAnalysis(p,context);renderResults(p,context);
+  setTimeout(()=>document.getElementById(document.getElementById('drinkingNote').hidden?'analysisPanel':'drinkingNote').scrollIntoView({behavior:'smooth',block:'start'}),50);
+}
+
+['clearBtn','resetBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{const note=document.getElementById('drinkingNote');note.hidden=true;note.innerHTML=''}));
+document.querySelectorAll('.chip[data-key]').forEach(c=>c.addEventListener('click',()=>{const k=c.dataset.key;if(c.classList.contains('active')){delete selectedQuick[k];c.classList.remove('active')}else{selectedQuick[k]=Number(c.dataset.value);c.classList.add('active')}}));document.getElementById('clearBtn').addEventListener('click',()=>{Object.keys(selectedQuick).forEach(k=>delete selectedQuick[k]);document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));document.getElementById('tasteInput').value='';document.getElementById('errorCard').classList.remove('show')});document.getElementById('findBtn').addEventListener('click',runMatch);document.getElementById('tasteInput').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')runMatch()});document.getElementById('resetBtn').addEventListener('click',()=>{Object.keys(selectedQuick).forEach(k=>delete selectedQuick[k]);document.querySelectorAll('.chip.active').forEach(c=>c.classList.remove('active'));document.getElementById('tasteInput').value='';document.getElementById('analysisPanel').classList.remove('show');document.getElementById('resultsPanel').classList.remove('show');document.getElementById('errorCard').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('regionGrid').innerHTML=regions.map(r=>`<article class="region-card" style="--region-color:${r.color}"><h3>${r.name}</h3><dl><div><dt>主要品種</dt><dd>${r.varieties}</dd></div><div><dt>區域特色</dt><dd>${r.feature}</dd></div></dl><span class="feature">${r.feature}</span><button class="region-more" type="button" data-region-places="${r.name}" aria-label="查看${r.name}的更多茗家">更多茗家 <span aria-hidden="true">→</span></button></article>`).join('');
+// 嚴選茗家：使用者提供的場域資料，categories 可跨分類。
+// 缺漏地址與網站依場域官網／政府資料補齊；不顯示地址空白的場域。
+// id 依清單順序連續編碼，僅供程式識別，不在網頁上顯示。
+// Logo 圖片內嵌以支援單檔部署；logoSource 保留官方來源，尚無確認圖片者留空。
+const teaPlaces=[
+  {
+    id:'S001',
+    logo:"assets/places/S001.webp",logoSource:"https://www.chyuan-yi.com/Image/A5_1_20250510105021.png",
+    name:'全一製茶所',englishName:'',area:'鹿谷',type:'製茶所',
+    categories:['茶葉販售','品茶空間'],
+    description:'位於鹿谷的傳統製茶所，以炭焙製茶、紅水烏龍與陳年老茶等茶款為特色，適合喜歡焙火香、傳統烏龍與老茶風味的使用者。',
+    products:['凍頂烏龍','紅水烏龍','炭焙烏龍','陳年老茶','蜜香貴妃'],experienceTypes:['品茶'],
+    tags:['炭焙','紅水烏龍','陳年老茶','凍頂','鹿谷'],
+    address:'南投縣鹿谷鄉鹿谷村仁義路95-10號',phone:'049-2752359',businessHours:'',
+    website:'https://www.chyuan-yi.com/',bookingUrl:''
+  },
+  {
+    id:'S002',
+    logo:"assets/places/S002.webp",logoSource:"https://www.oteagar.com/store_image/L155359138537.png",
+    name:'原茶園',englishName:'',area:'鹿谷',type:'茶園／茶廠直營',
+    categories:['茶葉販售','體驗遊程'],
+    description:'鹿谷在地茶園與製茶品牌，提供杉林溪、凍頂、金萱、四季春等茶品，並可透過茶園相關活動進一步認識茶樹與產地文化。',
+    products:['杉林溪烏龍','凍頂茶','金萱茶','四季春','蜜香茶','炭焙茶'],experienceTypes:['茶園體驗','一日茶人','茶樹認識'],
+    tags:['杉林溪','凍頂','金萱','四季春','茶園'],
+    address:'南投縣鹿谷鄉仁愛路200號',phone:'0911-684749',businessHours:'週一至週日 09:00–21:00',
+    website:'https://www.oteagar.com/',bookingUrl:''
+  },
+  {
+    id:'S003',
+    logo:"assets/places/S003.webp",logoSource:"https://donglongtea.com/wp-content/uploads/2020/02/350X100-03.png",
+    name:'山中茶學／東龍製茶',englishName:"Yen's Tea Garden",area:'鹿谷',type:'茶園／製茶體驗',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'由東龍製茶延伸的茶文化品牌，以鹿谷茶園、製茶工藝與茶美學為核心，透過採茶、製茶與茶席等活動，讓旅客從產地深入認識臺灣茶。',
+    products:['杉林溪高山茶','凍頂烏龍','少女紅茶'],experienceTypes:['一日採茶人','製茶體驗','茶席品茗','茶園導覽','茶香手作'],
+    tags:['一日茶農','採茶','製茶','茶席','食農教育'],
+    address:'南投縣鹿谷鄉彰雅村中正一路336號',phone:'049-2750996',businessHours:'08:00–20:00，全年無休；前往前建議先電話聯繫',
+    website:'https://donglongtea.com/',bookingUrl:''
+  },
+  {
+    id:'S004',
+    logo:"assets/places/S004.webp",logoSource:"https://www.yoshantea.com/img/pc/logo.png",
+    name:'遊山茶訪',englishName:'Yoshan Tea Culture Museum',area:'竹山',type:'茶文化館／茶品牌',
+    categories:['茶葉販售','品茶空間','觀光茶廠','體驗遊程'],
+    description:'結合臺灣茶品牌、製茶文化與茶文化展示的場域，可從臺灣茶發展、製茶工藝、茶葉品鑑與相關體驗，進一步認識臺灣烏龍茶。',
+    products:['臺灣烏龍茶','高山烏龍','焙火烏龍'],experienceTypes:['茶文化導覽','茶葉品鑑','焙茶體驗','手揉茶','品茶'],
+    tags:['臺灣烏龍茶','茶文化','製茶工藝','焙茶','竹山'],
+    address:'南投縣竹山鎮延平路19號',phone:'049-2643919',businessHours:'週一至週日 09:00–17:30；除夕、初一休息',
+    website:'https://www.yoshantea.com/',bookingUrl:''
+  },
+  {
+    id:'S005',
+    logo:"assets/places/S005.webp",logoSource:"https://gs.liteshop.tw/public/logos/U6Lt1kXKAJLDnxiZ1CRa4zCA/9bf6a004-9967-43a3-a119-a928eefe5244.png",
+    name:'執壺生活',englishName:'',area:'竹山',type:'人文茶館／食農教育場域',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'結合人文茶館、杉林溪茶與食農教育的茶文化空間，提供有機茶品與茶香旅行相關內容，適合以較生活化方式認識南投茶文化。',
+    products:['杉林溪高山茶','紅玉紅茶','祁韻紅茶','白茶'],experienceTypes:['品茶','茶文化','食農教育','茶香旅行'],
+    tags:['杉林溪','有機茶','人文茶館','食農教育','竹山'],
+    address:'南投縣竹山鎮集山路三段778號',phone:'049-2656668',businessHours:'週一至週日 09:00–18:00',
+    website:'https://zhihulife.liteshop.tw/',bookingUrl:''
+  },
+  {
+    id:'S006',
+    logo:"assets/places/S006.webp",logoSource:"https://shoplineimg.com/617f4eca0fbbdc00389f1e14/6187deceb724c5003265ad69/1200x.png?",
+    name:'東大製茶廠／東大茶業',englishName:'',area:'名間',type:'製茶廠／茶品牌',
+    categories:['茶葉販售'],
+    description:'位於南投名間茶區的茶品牌與製茶業者，經營臺灣茶、紅茶、草本茶及相關延伸商品。',
+    products:['臺灣茶','蜜香紅茶','草本茶'],experienceTypes:[],
+    tags:['名間茶','製茶廠','臺灣茶','紅茶'],
+    address:'南投縣名間鄉名松路二段664-1號',phone:'049-2582056',businessHours:'週一至週五 09:00–17:00',
+    website:'https://www.dongdatea.com/',bookingUrl:''
+  },
+  {
+    id:'S007',
+    logo:"assets/places/S007.webp",logoSource:"https://mycftea.com.tw/wp-content/uploads/2021/03/1920%E8%8C%B6%E5%BB%A0.png",
+    name:'泉發製茶廠',englishName:'',area:'名間',type:'傳統製茶廠',
+    categories:['茶葉販售','體驗遊程'],
+    description:'位於松柏嶺茶區的傳統製茶廠，具有長期製茶傳承，提供四季春、紅茶、紅烏龍及焙香茶等產品，也發展茶園與茶文化體驗。',
+    products:['四季春','紅茶','紅烏龍','焙香茶'],experienceTypes:['茶園導覽','採茶','揉茶','製茶','茶葉拓染','茶香包'],
+    tags:['松柏嶺','四季春','紅烏龍','製茶','茶園體驗'],
+    address:'南投縣名間鄉名松路二段492號',phone:'049-2581676',businessHours:'',
+    website:'https://mycftea.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S008',
+    logo:"assets/places/S008.webp",logoSource:"https://www.teastruck.com.tw/images/Logo_Pc.svg",
+    name:'TEA Struck 台灣精品茶禮',englishName:'TEA STRUCK',area:'名間',type:'茶品牌／精品茶禮',
+    categories:['茶葉販售'],
+    description:'以現代品牌與茶禮設計呈現臺灣茶，提供高山茶、凍頂茶、烏龍茶、四季春及多款茶葉禮盒。',
+    products:['凍頂茶','高山烏龍','四季春','茶葉禮盒'],experienceTypes:[],
+    tags:['茶禮','高山茶','凍頂','四季春','名間'],
+    address:'南投縣名間鄉埔中巷32-1號',phone:'049-2581494',businessHours:'客服時間：週一至週五 08:00–17:00',
+    website:'https://www.teastruck.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S009',
+    logo:"assets/places/S009.webp",logoSource:"https://scontent.ftpe7-3.fna.fbcdn.net/v/t39.30808-1/327281382_1372608846858073_4683796902952122148_n.jpg?stp=dst-jpg_tt6&cstp=mx346x346&ctp=s346x346&_nc_cat=102&ccb=1-7&_nc_sid=3ab345&_nc_ohc=fiM4RAK--ZcQ7kNvwHVsMGS&_nc_oc=Adpj9kKvsEoGH9UnreMbdPlKUibm5B6GYqdRsfbD0rQWG9XZZRcVIPoIWwXikb9W9pY&_nc_zt=24&_nc_ht=scontent.ftpe7-3.fna&_nc_gid=9qiz99_ILVDUrrAO7dpl7g&_nc_ss=7c289&oh=00_AQOU5kMFR3h7TV3DrQKNYFHsXBPXKQUNdPaw6OdGbklWNg&oe=6ADC9807",
+    name:'尚品茶場',englishName:'',area:'名間',type:'茶場／茶文化體驗',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'位於名間茶區的茶場，以茶席、茶藝、製茶及茶相關手作為體驗重點，可透過實際品茶與動手操作認識松柏嶺茶鄉文化。',
+    products:['四季春','蜜香紅茶','名間茶'],experienceTypes:['茶席','茶藝教學','製茶體驗','茶製品 DIY','茶鄉小旅行'],
+    tags:['茶席','茶藝','製茶','DIY','名間'],
+    // 地址與電話：南投縣政府農業處 115/01/08 場域資訊。
+    address:'南投縣名間鄉名松路一段443號',phone:'0937-594729',businessHours:'',
+    website:'https://www.nantou.gov.tw/big5/bureau/news_content.php?cid=3725&dptid=376480000au140000&id=164924',websiteLabel:'官方介紹',bookingUrl:''
+  },
+  {
+    id:'S010',
+    logo:"assets/places/S010.webp",logoSource:"https://www.twofingertea.com.tw/image/moblieLogo.png",
+    name:'茶二指故事館',englishName:'Finger Tea Story House',area:'名間',type:'茶文化故事館',
+    categories:['茶葉販售','品茶空間','觀光茶廠','體驗遊程'],
+    description:'以種茶、製茶及臺灣茶文化為主題的觀光場域，園區包含茶園、茶文化展示與相關手作活動，適合一般旅客與親子族群造訪。',
+    products:['臺灣茶','茶葉伴手禮'],experienceTypes:['茶文化導覽','DIY','茶園參觀','製茶知識','品茶'],
+    tags:['茶文化','茶園','DIY','親子','名間'],
+    address:'南投縣名間鄉埔中巷32-1號',phone:'049-2583126',businessHours:'週一至週日 09:30–17:30',
+    website:'https://www.twofingertea.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S011',
+    logo:'',logoSource:'',
+    name:'松柏嶺遊客中心（茶文化主題館）',englishName:'',area:'名間',type:'茶文化主題館／遊客中心',
+    categories:['品茶空間','觀光茶廠','體驗遊程'],
+    description:'位於名間松柏嶺，以臺灣茶產業、世界茶知識與製茶工藝為展示核心，館內亦有聞香、品茶與茶薰六感等茶文化內容。',
+    products:[],experienceTypes:['茶薰六感','茶文化導覽','品茶','製茶知識'],
+    tags:['松柏嶺','茶文化','茶薰六感','品茶','名間'],
+    address:'南投縣名間鄉名松路二段181號',phone:'049-2580525',businessHours:'週一至週日 08:30–17:30',
+    website:'https://www.trimt-nsa.gov.tw/zh-tw/attraction/123/',websiteLabel:'官方介紹',bookingUrl:'https://www.trimt-nsa.gov.tw/zh-tw/sixsensesoftea-reservation/'
+  },
+  {
+    id:'S012',
+    logo:"assets/places/S012.webp",logoSource:"https://static.wixstatic.com/media/827771_23baac4746034551a6d31ef7d6bbc445~mv2.webp/v1/fill/w_123,h_109,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/LOGO_%E6%96%B0.webp",
+    name:'王寶山茶',englishName:'Wang Bao Shan Cha',area:'南投市',type:'茶品牌／品茶空間',
+    categories:['茶葉販售','品茶空間'],
+    description:'位於南投市八卦山區的茶品牌與品茶空間，提供烏龍、紅茶、綠茶與珍藏茶等選擇，可作為南投市區周邊選茶與品茶的據點。',
+    products:['烏龍茶','紅茶','綠茶','珍藏茶'],experienceTypes:['品茶'],
+    tags:['品茶空間','烏龍茶','紅茶','南投市'],
+    address:'南投市八卦路418號',phone:'049-2292898',businessHours:'週一至週日 09:30–17:30；可先電話預約',
+    website:'https://www.wangbaoshancha.com/',bookingUrl:''
+  },
+  {
+    id:'S013',
+    logo:"assets/places/S013.webp",logoSource:"https://cdn.store-assets.com/s/803036/f/7711070.png?width=350&format=webp",
+    name:'清境雲鼎茗茶',englishName:'',area:'仁愛',type:'高山茶專賣／品茶空間',
+    categories:['茶葉販售','品茶空間'],
+    description:'位於仁愛清境地區，以臺灣高山茶為主要特色，可認識清境及高海拔產區的烏龍茶風味。',
+    products:['清境高山茶','高山烏龍','大禹嶺茶'],experienceTypes:['品茶'],
+    tags:['清境','高山茶','大禹嶺','仁愛'],
+    // 門市資訊：https://www.yundingtea.com.tw/store-locator
+    address:'南投縣仁愛鄉仁和路206之1號',phone:'049-2803290',businessHours:'',website:'https://www.yundingtea.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S014',
+    logo:"assets/places/S014.webp",logoSource:"https://cms-static.cdn.91app.com/images/original/41310/c6422532-201f-42c7-b3c8-7e7c0b0cdec6-1648977082-llc0eye7zl_d.png",
+    name:'HOHOCHA 喝喝茶',englishName:'HOHOCHA',area:'魚池',type:'觀光紅茶廠',
+    categories:['茶葉販售','品茶空間','觀光茶廠','體驗遊程'],
+    description:'以日月潭紅茶為核心的觀光紅茶廠，結合紅茶製程展示、茶葉販售、品茶、餐飲與多項茶文化體驗。',
+    products:['臺茶8號阿薩姆','臺茶18號紅玉','臺茶21號紅韻','日月潭紅茶'],experienceTypes:['奉茶體驗','紅茶 Pizza DIY','茶廠導覽','茶學體驗','品茗教學'],
+    tags:['紅玉','紅韻','阿薩姆','日月潭紅茶','DIY'],
+    address:'南投縣魚池鄉魚池村魚池街443-36號',phone:'049-2895899',businessHours:'週一至週五約 09:00–17:20；週六、週日約 09:00–17:50，公休日依官方公告',
+    website:'https://www.hohocha.com/',bookingUrl:''
+  },
+  {
+    id:'S015',
+    logo:"assets/places/S015.webp",logoSource:"https://cdn-general.cybassets.com/media/W1siZiIsIjI2MTAxL2F0dGFjaGVkX3Bob3Rvcy8xNjkxMTY0MzU2X0lNR185ODc0LnBuZy5wbmciXV0.png?sha=9817e02b33967570",
+    name:'和菓森林',englishName:'Hugosum',area:'魚池',type:'紅茶莊園／茶文化體驗',
+    categories:['茶葉販售','品茶空間','觀光茶廠','體驗遊程'],
+    description:'以日月潭紅茶為主題的紅茶莊園，涵蓋紅玉、紅韻與阿薩姆等魚池代表性紅茶，也提供茶園、品茶及紅茶文化相關體驗。',
+    products:['紅玉紅茶','紅韻紅茶','阿薩姆紅茶','日月潭紅茶'],experienceTypes:['茶園導覽','紅茶體驗','品茶','茶職人體驗'],
+    tags:['紅玉','紅韻','阿薩姆','茶園','魚池'],
+    address:'南投縣魚池鄉新城村香茶巷5號',phone:'049-2897238',businessHours:'週一至週日 09:00–17:30；不定期公休，除夕固定休園',
+    website:'https://www.hugosum.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S016',
+    logo:"assets/places/S016.webp",logoSource:"https://image-cdn-flare.qdm.cloud/q64ff73486b516/image/data/product/LOGO%E5%AE%9A%E7%A8%BF%E5%8A%A0%E6%A8%99%E9%A1%8C.png",
+    name:'騰霖有機紅茶廠',englishName:'Tenglin Teahouse',area:'魚池',type:'有機紅茶廠／門市',
+    categories:['茶葉販售','品茶空間'],
+    description:'魚池在地有機茶品牌，以紅玉、阿薩姆與相關有機茶品為特色，適合希望選購日月潭產區有機紅茶與特色茶品的使用者。',
+    products:['有機紅玉','阿薩姆紅茶','白茶'],experienceTypes:['品茶'],
+    tags:['有機茶','紅玉','阿薩姆','白茶','魚池'],
+    // 茶廠／門市地址與電話：https://tenlintea.com/
+    address:'南投縣魚池鄉大雁村山楂腳巷17號',phone:'049-2899983',businessHours:'',website:'https://tenlintea.com/',bookingUrl:''
+  },
+  {
+    id:'S017',
+    logo:"assets/places/S017.webp",logoSource:"https://cdn1-next.cybassets.com/media/W1siZiIsIjMyMTc4L2F0dGFjaGVkX3Bob3Rvcy8xNzQwMDM0MDQwX-aXpeaciGxvZ28uanBnLmpwZWciXV0.jpeg?sha=bdd078f4fa802af9",
+    name:'魚池鄉農會日月潭紅茶館',englishName:'',area:'魚池',type:'農會紅茶館／展售',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'由魚池鄉農會經營的日月潭紅茶展售場域，可認識紅玉、紅韻、阿薩姆及臺灣山茶等魚池代表性茶品，並提供農特產品、餐飲與相關體驗服務。',
+    products:['紅玉紅茶','紅韻紅茶','阿薩姆紅茶','臺灣山茶'],experienceTypes:['品茶','DIY','團體導覽'],
+    tags:['紅玉','紅韻','阿薩姆','臺灣山茶','農會'],
+    address:'南投縣魚池鄉魚池街441號',phone:'049-2896175',businessHours:'營業時間請依魚池鄉農會最新公告為準',
+    website:'https://www.yuchi.org.tw/',bookingUrl:''
+  },
+  {
+    id:'S018',
+    logo:"assets/places/S018.webp",logoSource:"https://cdn-general.cybassets.com/media/W1siZiIsIjI1NDE0L2F0dGFjaGVkX3Bob3Rvcy8xNzYxODkzNDMxX-WPsOeBo-i-suael19MT0dPLnBuZy5wbmciXV0.png?sha=e0e3187f1d3968bb",logoAlt:'日月老茶廠經營單位：台灣農林 Logo',
+    name:'日月老茶廠',englishName:'Antique Assam Tea Farm',area:'魚池',type:'歷史茶廠／茶文化場域',
+    categories:['茶葉販售','觀光茶廠','體驗遊程'],
+    description:'魚池具歷史脈絡的紅茶生產場域，可從老茶廠建築、紅茶製程與臺灣茶產業發展認識日月潭紅茶文化，並提供導覽及相關茶文化體驗。',
+    products:['日月潭紅茶','阿薩姆紅茶'],experienceTypes:['茶廠導覽','茶席','DIY','茶文化體驗','團體體驗'],
+    tags:['老茶廠','日月潭紅茶','茶文化','歷史','魚池'],
+    // 場域資訊：https://www.assamteafarm.com.tw/zh-TW/pages/experiences
+    address:'南投縣魚池鄉中明村有水巷38號',phone:'049-2895508',businessHours:'',website:'https://www.assamteafarm.com.tw/zh-TW/',bookingUrl:''
+  },
+  {
+    id:'S019',
+    logo:"assets/places/S019.webp",logoSource:"https://www.powtea.com/images/logo.jpg",
+    name:'日月潭東峰紅茶莊園',englishName:'',area:'魚池',type:'紅茶莊園／茶旅體驗',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'位於魚池的紅茶莊園，除了日月潭紅茶與品茶服務，也發展製茶、評茶、茶席及調香等多元茶旅活動。',
+    products:['日月潭紅茶','紅玉紅茶'],experienceTypes:['一日製茶師','一日評茶師','品茶','調香','戶外茶席','遊艇茶席'],
+    tags:['日月潭紅茶','製茶師','評茶師','茶席','魚池'],
+    // 聯絡資訊：https://www.powtea.com/company.php
+    address:'南投縣魚池鄉中明村有水巷5-30號',phone:'049-2899985',businessHours:'',website:'https://www.powtea.com/',bookingUrl:''
+  },
+  {
+    id:'S020',
+    logo:"assets/places/S020.webp",logoSource:"https://jftea.carrd.co/assets/images/image01.png?v=56df0c4a",
+    name:'正峰茗茶',englishName:'',area:'鹿谷',type:'茶行／製茶',
+    categories:['茶葉販售'],
+    description:'位於鹿谷的在地茶行，具有製茶、比賽茶評審與焙火背景，主要提供凍頂烏龍、炭焙烏龍、杉林溪高山茶、蜜香茶及烏龍紅茶等茶品。',
+    products:['凍頂烏龍茶','炭焙烏龍茶','杉林溪高山茶','蜜香茶','烏龍紅茶','紅玉紅茶'],experienceTypes:[],
+    tags:['凍頂烏龍','炭焙','杉林溪','蜜香茶','鹿谷'],
+    address:'南投縣鹿谷鄉中正路二段173號',phone:'049-2750357',businessHours:'',
+    website:'https://jftea.carrd.co/',bookingUrl:''
+  },
+  {
+    id:'S021',
+    logo:'',logoSource:'',
+    name:'Wei Lu Zhu Tea',englishName:'Wei Lu Zhu Tea',area:'鹿谷',type:'茶館／品茶體驗',
+    categories:['品茶空間','體驗遊程'],
+    description:'位於鹿谷山區的品茶空間，以臺灣茶、茶席與引導式品茗為主要特色，透過沖泡與風味介紹，讓旅客在茶鄉環境中認識不同茶款與飲茶文化。',
+    products:['臺灣烏龍茶','鹿谷茶'],experienceTypes:['品茶','茶席','茶文化體驗'],
+    tags:['品茶','茶席','茶文化','鹿谷'],
+    address:'南投縣鹿谷鄉鳳凰村鳳園路85號',phone:'0935-753516',businessHours:'週一至週日 09:00–18:00；前往前請先電話預約',
+    // 南投旅遊網「圍爐煮茶」官方介紹，補上網站並提示預約制。
+    website:'https://travel.nantou.gov.tw/article/%E5%8D%97%E6%8A%95%E7%AB%B9%E8%97%9D%E6%89%8B%E4%BD%9C/',websiteLabel:'官方介紹',bookingUrl:''
+  },
+  {
+    id:'S022',
+    logo:"assets/places/S022.webp",logoSource:"https://formosa-tea.com/sites/default/files/drupal20250606_logo_22_2_0.svg",
+    name:'Formosa Phoenix 鳳凰單叢茶園',englishName:'Formosa Phoenix Tea Farm',area:'名間',type:'有機茶園／茶文化體驗',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'位於名間的有機茶園，採自種自製方式經營，提供紅茶、白茶、綠茶、烏龍茶等產品，並將茶園導覽、採茶、茶席與食農教育融入茶文化體驗。',
+    products:['有機紅茶','有機白茶','有機綠茶','有機烏龍茶','紅烏龍','貴妃烏龍'],experienceTypes:['茶園導覽','採茶','茶席','品茶','食農教育','製茶文化'],
+    tags:['有機茶園','採茶','茶席','食農教育','名間'],
+    address:'南投縣名間鄉三崙村粗坑巷19-1號',phone:'0926-517731',businessHours:'採預約方式來訪，建議事前電話聯繫',
+    website:'https://formosa-tea.com/',bookingUrl:'https://formosa-tea.com/zh-hant/shinongjiaoyujieqia'
+  },
+  {
+    id:'S023',
+    logo:"assets/places/S023.webp",logoSource:"https://mall.iopenmall.tw/website/uploads/website_261/zh-tw/logo_temp.png?hash=0402163729",
+    name:'TEAGE 一頁茶傳習所',englishName:'TEAGE',area:'魚池',type:'茶館／紅茶體驗空間',
+    categories:['品茶空間','體驗遊程'],
+    description:'位於 HUGOSUM 和菓森林紅茶莊園二樓，以日月潭紅茶、創意茶點與茶文化體驗為核心，可在品茶與甜點之外，參與紅茶製作及茶葉相關體驗。',
+    products:['日月潭紅茶','紅玉紅茶','紅茶茶點'],experienceTypes:['紅茶 DIY','手揉紅茶','茶包調配','茶師體驗','品茶'],
+    tags:['日月潭紅茶','紅茶DIY','手揉紅茶','下午茶','魚池'],
+    address:'南投縣魚池鄉新城村香茶巷5-2號 HUGOSUM和菓森林2樓',phone:'049-2897238',businessHours:'週一至週日 09:00–17:30',
+    website:'https://www.hugosum.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S024',
+    logo:"assets/places/S024.webp",logoSource:"https://www.liaomayor.com.tw/images/img_logo.png",
+    name:'廖鄉長紅茶故事館',englishName:'Liao Mayor Black Tea',area:'魚池',type:'紅茶故事館／茶品牌',
+    categories:['茶葉販售','品茶空間','觀光茶廠'],
+    description:'位於魚池的紅茶文化場域，以日月潭紅茶與地方製茶歷史為核心，館內展示紅茶從萎凋、揉捻、發酵至乾燥的製程，也可選購紅玉與阿薩姆等代表茶品。',
+    products:['紅玉紅茶','阿薩姆紅茶','日月潭紅茶','紅玉花茶','紅茶伴手禮'],experienceTypes:['紅茶製程展示','茶文化導覽','品茶'],
+    tags:['紅玉','阿薩姆','紅茶故事','製茶展示','魚池'],
+    address:'南投縣魚池鄉新城村通文巷6-31號',phone:'049-2896217',businessHours:'週一至週日 09:00–18:00',
+    website:'https://www.liaomayor.com.tw/',bookingUrl:''
+  },
+  {
+    id:'S025',
+    logo:"assets/places/S025.webp",logoSource:"https://www.zhenhong.tw/images/flashalt.jpg",
+    name:'臻紅日月潭紅茶專賣',englishName:'',area:'魚池',type:'日月潭紅茶專賣／品茶',
+    categories:['茶葉販售','品茶空間'],
+    description:'位於魚池的日月潭紅茶專賣店，以紅玉、阿薩姆等魚池代表性紅茶為核心，並具有多次日月潭紅茶評鑑獲獎紀錄，適合選購與認識在地紅茶。',
+    products:['紅玉紅茶','阿薩姆紅茶','日月潭紅茶','評鑑茶'],experienceTypes:['品茶'],
+    tags:['紅玉','阿薩姆','評鑑茶','日月潭紅茶','魚池'],
+    address:'南投縣魚池鄉中明村文化巷6-20號',phone:'049-2898428',businessHours:'週一至週日 10:00–17:00',
+    website:'https://www.zhenhong.tw/',bookingUrl:''
+  },
+  {
+    id:'S026',
+    logo:'',logoSource:'',
+    name:'上福裕紅茶體驗莊園',englishName:'',area:'魚池',type:'紅茶莊園／農遊體驗',
+    categories:['茶葉販售','品茶空間','體驗遊程'],
+    description:'位於魚池的日月潭紅茶體驗莊園，以『親手做、用心喝』為核心，帶領旅客走入茶園，從茶樹生態、採茶、萎凋、揉捻到品茶，完整認識紅茶製作過程。',
+    products:['臺茶18號紅玉','臺茶8號阿薩姆','日月潭紅茶'],experienceTypes:['茶園導覽','採茶','萎凋','手揉茶','品茶','手炒茶','茶佐餐'],
+    tags:['紅玉','阿薩姆','採茶','手揉茶','茶園導覽','魚池'],
+    address:'南投縣魚池鄉新城村修正巷3-11號',phone:'049-2895808',businessHours:'體驗採預約制，出發前請先電話確認',
+    website:'https://www.nantou.gov.tw/big5/bureau/news_content.php?cid=3725&dptid=376480000au140000&id=164887',websiteLabel:'官方介紹',bookingUrl:''
+  }
+];
+const placeCategories=['全部','茶葉販售','品茶空間','觀光茶廠','體驗遊程'];
+const placeAreas=['全部',...regions.map(region=>region.name)];
+let selectedPlaceCategory='全部';
+let selectedPlaceArea='全部';
+function normalizePlaceArea(area){return String(area).replace(/[鄉鎮]$/u,'')}
+function placesHash(){
+  const params=new URLSearchParams();
+  if(selectedPlaceArea!=='全部')params.set('area',selectedPlaceArea);
+  if(selectedPlaceCategory!=='全部')params.set('category',selectedPlaceCategory);
+  return '#places'+(params.size?'?'+params.toString():'');
+}
+function escapePlaceText(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function formatPlaceName(name){
+  const bilingual=name.match(/^([A-Za-z][\x20-\x7E]*?)\s+([\u3400-\u9fff].*)$/u);
+  if(bilingual)return `<span class="place-name-part place-name-line" lang="en">${escapePlaceText(bilingual[1])}</span> <span class="place-name-part place-name-line">${escapePlaceText(bilingual[2])}</span>`;
+  return name.split(/(?=（)|(?<=／)/u).map(part=>`<span class="place-name-part">${escapePlaceText(part)}</span>`).join('');
+}
+function placeFact(label,value){return value?`<div><dt>${escapePlaceText(label)}</dt><dd>${escapePlaceText(value)}</dd></div>`:''}
+function placeExternalLink(place,url,label){
+  if(!url)return '';
+  try{if(!['https:','http:'].includes(new URL(url).protocol))return ''}catch{return ''}
+  return `<a class="place-link" href="${escapePlaceText(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapePlaceText(place.name)}${escapePlaceText(label)}（另開視窗）">${escapePlaceText(label)} ↗</a>`;
+}
+function renderPlaces(category=selectedPlaceCategory,area=selectedPlaceArea){
+  selectedPlaceCategory=placeCategories.includes(category)?category:'全部';
+  selectedPlaceArea=placeAreas.find(value=>normalizePlaceArea(value)===normalizePlaceArea(area))||'全部';
+  const inArea=teaPlaces.filter(place=>place.address?.trim()&&(selectedPlaceArea==='全部'||normalizePlaceArea(place.area)===normalizePlaceArea(selectedPlaceArea)));
+  const visible=inArea.filter(place=>selectedPlaceCategory==='全部'||place.categories.includes(selectedPlaceCategory));
+  document.querySelectorAll('[data-place-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.placeCategory===selectedPlaceCategory)));
+  document.querySelectorAll('[data-place-area]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.placeArea===selectedPlaceArea)));
+  const emptyMessage=selectedPlaceArea!=='全部'&&!inArea.length?`目前尚未收錄${selectedPlaceArea}的茗家，請選擇其他茶鄉。`:'目前沒有符合所選茶鄉與服務分類的茗家，請更換服務分類或選擇其他茶鄉。';
+  document.getElementById('placesGrid').innerHTML=visible.length?visible.map(place=>{
+    const mapUrl=place.address?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(place.name+' '+place.address):'';
+    const links=placeExternalLink(place,place.website,place.websiteLabel||'官方網站')+placeExternalLink(place,place.bookingUrl,'活動與預約')+placeExternalLink(place,mapUrl,'查看地圖');
+    const phone=place.phone?`<div><dt>聯絡電話</dt><dd><a href="tel:${escapePlaceText(place.phone.replace(/[^\d+]/g,''))}">${escapePlaceText(place.phone)}</a></dd></div>`:'';
+    const facts=placeFact('特色茶品',place.products.join('、'))+placeFact('體驗與服務',place.experienceTypes.join('、'))+placeFact('場域地址',place.address)+phone+placeFact('營業／服務時間',place.businessHours);
+    return `<article class="place-card" data-place-id="${escapePlaceText(place.id)}" aria-labelledby="place-${escapePlaceText(place.id)}">
+      <div class="place-card-top"><div class="place-card-meta"><span class="place-area">南投・${escapePlaceText(place.area)}</span><p class="place-kind">${escapePlaceText(place.type)}</p></div>${place.logo?`<span class="place-logo"><img src="${escapePlaceText(place.logo)}" alt="${escapePlaceText(place.logoAlt||place.name+' Logo')}" width="84" height="52" loading="lazy" decoding="async"></span>`:''}</div>
+      <h3 id="place-${escapePlaceText(place.id)}">${formatPlaceName(place.name)}</h3>
+      ${place.englishName&&place.englishName!==place.name?`<p class="place-english" lang="en">${escapePlaceText(place.englishName)}</p>`:''}
+      <div class="place-tags" aria-label="提供服務分類">${place.categories.map(tag=>`<span class="place-tag">${escapePlaceText(tag)}</span>`).join('')}</div>
+      <p class="place-description">${escapePlaceText(place.description)}</p>
+      ${facts?`<dl class="place-facts">${facts}</dl>`:''}
+      ${links?`<div class="place-links">${links}</div>`:''}
+    </article>`;
+  }).join(''):`<p class="places-empty" role="status">${escapePlaceText(emptyMessage)}</p>`;
+}
+document.querySelectorAll('[data-place-category]').forEach(button=>button.addEventListener('click',()=>{renderPlaces(button.dataset.placeCategory);history.replaceState({route:'places'},'',placesHash())}));
+document.querySelectorAll('[data-place-area]').forEach(button=>button.addEventListener('click',()=>{renderPlaces(selectedPlaceCategory,button.dataset.placeArea);history.replaceState({route:'places'},'',placesHash())}));
+document.querySelectorAll('[data-region-places]').forEach(button=>button.addEventListener('click',()=>route('places',true,button.dataset.regionPlaces)));
+renderPlaces();
+restoreRouteFromHash();
+</script>
+</body>
+</html>

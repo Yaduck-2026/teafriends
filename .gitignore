@@ -1,0 +1,6 @@
+wiki-data.json
+node_modules/
+reference/
+_site/
+.DS_Store
+Thumbs.db
