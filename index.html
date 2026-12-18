@@ -149,9 +149,10 @@
     .winner .region-notice{color:#e8c98f}
 
     /* 南投茶城：SVG 背景＋HTML 地標按鈕；動畫可暫停，並尊重減少動態效果。 */
-    .city-stage{position:relative}
-    .tea-city{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#f6f1e4;box-shadow:var(--shadow)}
-    .city-map{position:absolute;inset:0;width:100%;height:100%;display:block}
+    .city-stage{position:relative;width:100%;max-width:1000px;margin:0 auto}
+    .tea-city{position:relative;aspect-ratio:4/3;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#f6f1e4;box-shadow:var(--shadow)}
+    .city-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+    .city-map{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
     .city-caption{position:absolute;left:16px;top:12px;margin:0;padding:4px 12px;border-radius:999px;background:rgba(252,251,247,.88);color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.06em}
     .city-motion{position:absolute;right:12px;top:10px;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(252,251,247,.92);color:var(--forest);font-size:.8rem;font-weight:700}
     .city-landmark{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);transform:translate(-50%,-50%);z-index:2;min-height:36px;padding:6px 14px;border:1px solid rgba(46,58,52,.2);border-radius:999px;background:rgba(252,251,247,.95);color:var(--forest);font-size:.9rem;font-weight:700;white-space:nowrap;box-shadow:0 6px 16px rgba(25,31,28,.12);transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
@@ -171,9 +172,8 @@
     @keyframes city-steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-14px)}}
     @keyframes city-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
     @media (prefers-reduced-motion: reduce){.city-sprite,.city-landmark{transition:none}}
-    .city-card{position:absolute;right:20px;top:56px;z-index:4;width:min(340px,42%);max-height:calc(100% - 76px);overflow:auto;padding:22px 22px 18px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
+    .city-card{position:absolute;right:12px;top:52px;z-index:4;width:min(300px,28%);max-height:calc(100% - 76px);overflow:auto;padding:22px 22px 18px;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:22px;background:var(--paper);box-shadow:var(--shadow)}
     .city-card[hidden]{display:none}
-    .city-card.is-left{right:auto;left:20px}
     .city-card li span{color:var(--muted);font-size:.8rem}
     .city-card h3{margin:0 32px 6px 0;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:1.4rem}
     .city-card h3:focus{outline:none}
@@ -330,17 +330,12 @@
       <div class="region-hero">
         <div class="city-stage">
           <div class="tea-city" id="teaCity" role="group" aria-label="南投茶城：點選茶鄉地標看介紹">
-            <svg class="city-map" viewBox="0 0 1600 1000" aria-hidden="true" focusable="false">
-              <defs><linearGradient id="citySky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f1e4"/><stop offset="1" stop-color="#eef1e3"/></linearGradient></defs>
-              <rect width="1600" height="1000" fill="url(#citySky)"/>
-              <g class="city-cloud" style="--drift:52s"><ellipse cx="300" cy="110" rx="90" ry="26" fill="#fff"/><ellipse cx="360" cy="95" rx="60" ry="24" fill="#fff"/></g>
-              <g class="city-cloud" style="--drift:64s;--delay:-20s"><ellipse cx="980" cy="80" rx="110" ry="28" fill="#fff"/><ellipse cx="1050" cy="64" rx="70" ry="26" fill="#fff"/></g>
-              <path d="M860,430 L1010,250 L1140,380 L1290,110 L1450,320 L1600,190 L1600,520 L860,520Z" fill="#cbd5c1"/>
-              <path d="M0,520 C200,420 420,470 600,430 C800,390 1000,470 1200,440 C1380,410 1500,460 1600,430 L1600,1000 L0,1000Z" fill="#e0e7d3"/>
-              <path d="M0,720 C250,640 500,720 760,670 C1000,620 1250,710 1600,660 L1600,1000 L0,1000Z" fill="#d4ddc4"/>
-              <g class="city-cloud" style="--drift:46s;--delay:-8s"><ellipse cx="1330" cy="430" rx="150" ry="22" fill="#fff" opacity=".75"/></g>
-              <path class="city-road" d="M224,330 C240,450 240,520 240,600 S380,780 400,850 M240,600 C420,640 560,700 672,750 C760,710 860,660 912,630 C880,500 860,430 832,390 M912,630 C1050,690 1150,770 1232,810 M832,390 C1000,300 1150,270 1248,250" fill="none" stroke="#d9c7a3" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 22"/>
-              <g id="cityIcons"></g>
+            <img class="city-bg" src="assets/brand/nantou-tea-city.webp" alt="" width="1152" height="864">
+            <svg class="city-map" viewBox="0 0 1152 864" aria-hidden="true" focusable="false">
+              <g class="city-cloud" style="--drift:56s" opacity=".7"><ellipse cx="170" cy="150" rx="80" ry="22" fill="#fff"/><ellipse cx="215" cy="136" rx="50" ry="20" fill="#fff"/></g>
+              <g class="city-cloud" style="--drift:68s;--delay:-24s" opacity=".6"><ellipse cx="960" cy="560" rx="96" ry="24" fill="#fff"/><ellipse cx="1010" cy="545" rx="56" ry="20" fill="#fff"/></g>
+              <path class="city-steam" d="M545,420 q-7,-10 0,-20 q7,-10 0,-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>
+              <path class="city-steam" style="animation-delay:-2s" d="M556,422 q-6,-9 0,-18 q6,-9 0,-18" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
             </svg>
             <p class="city-caption">茶鄉探索示意圖</p>
             <button type="button" class="city-motion" id="cityMotion" aria-pressed="false">暫停動畫</button>
@@ -444,16 +439,17 @@ const regions=[
 {name:"信義鄉",varieties:"青心烏龍",feature:"玉山高山茶",color:"#9f5d52"},
 {name:"仁愛鄉",varieties:"青心烏龍",feature:"合歡山／清境／翠峰高山茶",color:"#667c55"}
 ];
-// 南投茶城地標：以 regions 的鄉鎮名稱為鍵，x／y 是場景寬高的百分比（簡化示意配置，北方在上）。
+// 南投茶城地標：以 regions 的鄉鎮名稱為鍵，x／y 是背景插畫（assets/brand/nantou-tea-city.webp，1152×864）寬高的百分比。
+// 按鈕放在插畫中該鄉鎮特色的旁邊：南投市單車茶園、名間梯田、竹山竹林瀑布、鹿谷茶園涼亭、水里陶甕、魚池日月潭、信義玉山、仁愛楓葉高山。
 const citySpots={
-  "南投市":{x:14,y:30,icon:"pavilion"},
-  "名間鄉":{x:15,y:58,icon:"field"},
-  "竹山鎮":{x:25,y:82,icon:"mountain-mist"},
-  "鹿谷鄉":{x:42,y:72,icon:"house-cup"},
-  "水里鄉":{x:57,y:60,icon:"pavilion"},
-  "魚池鄉":{x:52,y:36,icon:"lake-cup"},
-  "信義鄉":{x:77,y:78,icon:"mountain-twin"},
-  "仁愛鄉":{x:78,y:22,icon:"mountain-high"}
+  "南投市":{x:30,y:35},
+  "名間鄉":{x:26,y:54},
+  "竹山鎮":{x:26,y:76},
+  "鹿谷鄉":{x:39,y:65},
+  "水里鄉":{x:52,y:54},
+  "魚池鄉":{x:44,y:37},
+  "信義鄉":{x:56,y:82},
+  "仁愛鄉":{x:64,y:29}
 };
 // 南投非主要產區的茶系提示；內容須與 config/tea-systems.json 產生的文字一致（tests/tea-data.test.mjs 檢查）。
 const teaSystemNotices={"green":"南投非主要產區，目前主要產區為新北三峽。","pouchong":"南投非主要產區，目前主要產區為新北、臺北。","oriental-beauty":"南投非主要產區，目前主要產區為新北、桃園、新竹、苗栗。"};
@@ -1331,19 +1327,9 @@ document.querySelectorAll('[data-region-places]').forEach(button=>button.addEven
 renderPlaces();
 // 南投茶城：地標、介紹卡與小精靈都由 regions＋citySpots 產生，不另存茶鄉資料。
 const teaCity=document.getElementById('teaCity'),cityCard=document.getElementById('cityCard'),citySprite=document.getElementById('citySprite'),cityBubble=document.getElementById('cityBubble'),cityMotion=document.getElementById('cityMotion');
-const CITY_HOME={x:46,y:50},CITY_START={x:5,y:92};
-const cityIconShapes={
-  pavilion:'<path d="M-52,-8 L0,-50 L52,-8Z" fill="#9e5a27"/><rect x="-42" y="-10" width="84" height="8" fill="#7a4520"/><rect x="-34" y="-2" width="8" height="40" fill="#8a6847"/><rect x="26" y="-2" width="8" height="40" fill="#8a6847"/><rect x="-48" y="38" width="96" height="8" rx="3" fill="#b9a27c"/>',
-  field:'<path d="M-80,40 L-50,-40 L80,-40 L50,40Z" fill="#cdd9b4"/>'+[0,1,2,3,4].map(i=>`<rect x="${-62+i*6}" y="${-34+i*15}" width="118" height="9" rx="4.5" fill="#6f8f52"/>`).join(''),
-  'mountain-mist':'<path d="M-90,35 C-55,-10 -25,-32 0,-38 C25,-32 55,-8 90,35Z" fill="#8a9c72"/><rect class="city-cloud" style="--drift:18s" x="-75" y="-2" width="150" height="12" rx="6" fill="#fff" opacity=".75"/>',
-  'house-cup':'<path d="M-64,-4 L-28,-42 L8,-4Z" fill="#9e5a27"/><rect x="-56" y="-4" width="56" height="40" fill="#f3e6cf" stroke="#8a6847" stroke-width="3"/><rect x="-36" y="12" width="14" height="24" fill="#8a6847"/><path d="M22,12 h42 v6 a21 21 0 0 1 -42 0z" fill="#fff" stroke="#63774c" stroke-width="4"/><path class="city-steam" d="M43,4 q-8,-12 0,-24 q8,-12 0,-24" stroke="#b9b2a2" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  'lake-cup':'<ellipse cx="-34" cy="8" rx="112" ry="38" fill="#9cc3c9"/><ellipse cx="-50" cy="2" rx="60" ry="10" fill="#c3dde0"/><path d="M50,0 h44 v6 a22 22 0 0 1 -44 0z" fill="#c86f45"/><path d="M94,6 a9 9 0 0 1 0 16" stroke="#c86f45" stroke-width="4" fill="none"/><path class="city-steam" d="M72,-8 q-8,-12 0,-24 q8,-12 0,-24" stroke="#b9b2a2" stroke-width="4" fill="none" stroke-linecap="round"/>',
-  'mountain-twin':'<path d="M-90,38 L-38,-44 L0,4 L32,-60 L90,38Z" fill="#7c8f6a"/><path d="M32,-60 L18,-32 L32,-38 L44,-30Z" fill="#eef1e3"/>',
-  'mountain-high':'<path d="M-90,38 L0,-76 L90,38Z" fill="#6c7f60"/><path d="M-24,-46 L0,-76 L24,-46 L10,-52 L0,-42 L-10,-52Z" fill="#fff"/><ellipse class="city-cloud" style="--drift:22s" cx="0" cy="24" rx="96" ry="12" fill="#fff" opacity=".7"/>'
-};
+const CITY_HOME={x:63,y:48},CITY_START={x:10,y:88};
 const cityShort=name=>name.replace(/[鄉鎮市]$/u,'');
 let citySelected=null,cityPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('cityIcons').innerHTML=regions.map(r=>{const s=citySpots[r.name];return `<g transform="translate(${s.x*16},${s.y*10-72})">${cityIconShapes[s.icon]}</g>`}).join('');
 document.getElementById('cityLandmarks').innerHTML=regions.map(r=>`<button type="button" class="city-landmark" data-city="${esc(r.name)}" aria-pressed="false" style="--x:${citySpots[r.name].x};--y:${citySpots[r.name].y}">${esc(r.name)}</button>`).join('');
 function placeSprite(x,y){citySprite.style.setProperty('--sx',Math.min(92,Math.max(5,x)));citySprite.style.setProperty('--sy',Math.min(92,Math.max(8,y)))}
 function setCityMotion(paused){cityPaused=paused;teaCity.classList.toggle('is-paused',paused);cityMotion.textContent=paused?'播放動畫':'暫停動畫';cityMotion.setAttribute('aria-pressed',String(paused))}
@@ -1374,7 +1360,7 @@ function selectCity(name){
     <h4>網站收錄的茶款</h4>
     ${local.length?`<ul>${local.map(t=>`<li>${esc(t.name)} <span>｜${esc(t.category)}</span></li>`).join('')}</ul>`:'<p>目前尚未收錄可推薦的茶款，可以先看看這裡的店家。</p>'}
     <button type="button" class="place-link" id="cityPlaces">看${esc(name)}的店家 →</button>`;
-  cityCard.classList.toggle('is-left',spot.x>55); // 地標在右半邊時卡片放左側，避免遮住地標
+  // 卡片固定在插畫右側的空白處（寬度 ≤ 28%），不會蓋到任何地標。
   cityCard.hidden=false;
   document.getElementById('cityClose').addEventListener('click',closeCityCard);
   document.getElementById('cityPlaces').addEventListener('click',()=>route('places',true,name));

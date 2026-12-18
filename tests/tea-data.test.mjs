@@ -70,13 +70,11 @@ test('teaSystemNotices in index.html equals notices generated from config', () =
   assert.deepEqual(notices, expected);
 });
 
-test('citySpots covers exactly the regions with valid coordinates and icons', () => {
+test('citySpots covers exactly the regions with valid coordinates', () => {
   const regions = literal(/const regions=(\[[^]*?\n\]);/, 'const regions');
   const spots = literal(/const citySpots=(\{[^]*?\n\});/, 'const citySpots');
   assert.deepEqual(Object.keys(spots).sort(), regions.map(r => r.name).sort());
-  const ICONS = ['pavilion', 'field', 'mountain-mist', 'house-cup', 'lake-cup', 'mountain-twin', 'mountain-high'];
   for (const [name, s] of Object.entries(spots)) {
     for (const k of ['x', 'y']) assert.ok(Number.isFinite(s[k]) && s[k] >= 5 && s[k] <= 95, `${name}.${k} 超出 5～95`);
-    assert.ok(ICONS.includes(s.icon), `${name} 圖形類型無效：${s.icon}`);
   }
 });
