@@ -3,7 +3,7 @@ id: "tbrs-oriental-beauty"
 kind: "source"
 title: "東方美人茶（茶改場）"
 summary: "茶改場的東方美人茶介紹：主要產區在新北、桃園、新竹、苗栗一帶。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["oriental-beauty"]

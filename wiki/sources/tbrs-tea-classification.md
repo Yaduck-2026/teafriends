@@ -3,7 +3,7 @@ id: "tbrs-tea-classification"
 kind: "source"
 title: "臺灣特色茶分類及加工製程簡介（茶改場官網版）"
 summary: "茶改場官網上的特色茶分類簡介，本站用來補記綠茶與紅茶的主要產區句子。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["taiwan-black-tea","taiwan-green-tea","pouchong-tea"]

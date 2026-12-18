@@ -3,7 +3,7 @@ id: "taiwan-black-tea"
 kind: "concept"
 title: "台灣紅茶：為什麼說南投是主要產區？"
 summary: "全發酵的紅茶在台灣以中部南投為主要產區，魚池、埔里的日月潭紅茶是代表。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 categoryId: "tea-types"
 aliases: ["台灣紅茶", "臺灣紅茶", "日月潭紅茶", "魚池紅茶"]

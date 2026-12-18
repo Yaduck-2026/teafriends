@@ -3,7 +3,7 @@ id: "pouchong-tea"
 kind: "concept"
 title: "清香型條形包種茶：北部的條形茶，和南投的球形茶差在哪？"
 summary: "以文山包種為代表的條形包種，主要產在新北與臺北；南投多做球形茶。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 categoryId: "tea-types"
 aliases: ["包種茶", "條形包種", "文山包種", "文山包種茶", "清香型條形包種茶"]

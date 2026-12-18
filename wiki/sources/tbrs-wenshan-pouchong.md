@@ -3,7 +3,7 @@ id: "tbrs-wenshan-pouchong"
 kind: "source"
 title: "文山包種茶（茶改場）"
 summary: "茶改場的文山包種茶介紹：產區在新北市與臺北市，以清香、花香為特色。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["pouchong-tea"]

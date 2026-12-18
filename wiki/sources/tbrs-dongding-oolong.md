@@ -3,7 +3,7 @@ id: "tbrs-dongding-oolong"
 kind: "source"
 title: "凍頂烏龍茶（茶改場）"
 summary: "茶改場的凍頂烏龍茶介紹：原產南投鹿谷，中度發酵、中度烘焙。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["light-and-roasted-styles"]

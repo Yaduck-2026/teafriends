@@ -3,7 +3,7 @@ id: "taiwan-green-tea"
 kind: "concept"
 title: "台灣綠茶：不發酵的茶，主要產在北部"
 summary: "台灣綠茶以三峽碧螺春為代表，主要產區在北部；南投的茶區說明中沒有列出綠茶。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 categoryId: "tea-types"
 aliases: ["台灣綠茶", "臺灣綠茶", "碧螺春", "三峽碧螺春"]

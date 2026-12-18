@@ -3,7 +3,7 @@ id: "tbrs-central-south-tea-regions"
 kind: "source"
 title: "中南部各茶區特色說明（茶改場）"
 summary: "茶改場說明中南部茶區的品種與產製茶類，可用來看南投各茶區主要做哪些茶。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["taiwan-black-tea","pouchong-tea","taiwan-green-tea"]

@@ -3,7 +3,7 @@ id: "tbrs-biluochun-green-tea"
 kind: "source"
 title: "碧螺春綠茶（茶改場）"
 summary: "茶改場的碧螺春綠茶介紹：三峽是臺灣僅剩的專業炒菁綠茶產區。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["taiwan-green-tea"]

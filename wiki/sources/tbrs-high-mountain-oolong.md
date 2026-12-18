@@ -3,7 +3,7 @@ id: "tbrs-high-mountain-oolong"
 kind: "source"
 title: "高山烏龍茶（茶改場）"
 summary: "茶改場的高山烏龍茶介紹：主產於南投、臺中、嘉義的高海拔茶區。"
-status: "draft"
+status: "published"
 updated: "2026-12-18"
 sources: []
 related: ["light-and-roasted-styles"]
