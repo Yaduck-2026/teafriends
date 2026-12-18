@@ -145,6 +145,26 @@
     @media(max-width:820px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;gap:12px;padding:14px 0}header nav{display:flex;width:100%;gap:4px;flex-wrap:wrap}.nav-btn{flex:1;padding:9px 8px;white-space:nowrap}}
     @media(max-width:650px){.places-grid{grid-template-columns:1fr;gap:16px}.places-toolbar{padding:18px}.place-filter{padding:9px 16px}.place-card{padding:22px}.places-view .page-top{gap:18px}}
 
+    /* 茶知識文章頁：內容來自 wiki-data.json，沿用紙色卡片與森林綠。 */
+    .wiki-article{max-width:820px;padding:38px 44px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--soft);overflow-wrap:anywhere}
+    .wiki-article h1{margin:0 0 6px;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.4}
+    .wiki-article h2{margin:34px 0 10px;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:1.3rem}
+    .wiki-article h3{margin:24px 0 8px;color:var(--forest);font-size:1.05rem}
+    .wiki-article p,.wiki-article li{color:#3f4842;line-height:1.95}
+    .wiki-article ul{padding-left:1.3em}
+    .wiki-article a{color:var(--forest);font-weight:600;text-decoration:underline;text-decoration-color:rgba(46,58,52,.3);text-underline-offset:4px}
+    .wiki-article a:hover{color:var(--amber);text-decoration-color:currentColor}
+    .wiki-article a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+    .wiki-article blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--gold);background:rgba(197,160,89,.07);color:var(--muted)}
+    .wiki-article .table-scroll{overflow-x:auto;margin:16px 0}
+    .wiki-article table{border-collapse:collapse;min-width:100%;font-size:.92rem}
+    .wiki-article th,.wiki-article td{padding:9px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+    .wiki-article th{background:rgba(46,58,52,.05);color:var(--forest)}
+    .wiki-meta{margin:0 0 18px;color:var(--muted);font-size:.85rem}
+    .wiki-message{padding:24px 0;text-align:center;color:var(--muted)}
+    .wiki-message p{margin:0 0 18px}
+    @media(max-width:650px){.wiki-article{padding:24px 20px}}
+
   </style>
 </head>
 <body>
@@ -253,6 +273,12 @@
       <div class="places-grid" id="placesGrid"></div>
       <noscript><p class="places-empty">請啟用 JavaScript，以瀏覽茶場域與使用分類篩選。</p></noscript>
       <p class="places-note">體驗與導覽請事先確認預約方式，開放與活動內容依各場域最新公告為準。</p>
+    </div>
+  </section>
+  <section class="view page" id="view-wiki" aria-label="茶知識文章">
+    <div class="shell">
+      <div class="page-top"><div><p class="eyebrow">Tea Knowledge</p></div><button class="back-btn" data-route="home">← 返回首頁</button></div>
+      <article class="wiki-article" id="wikiArticle" aria-live="polite"></article>
     </div>
   </section>
 </main>
@@ -378,18 +404,57 @@ Object.assign(finderKnowledge.teaAliases,{
   T010:[...teaReferenceAliases.T010,'台茶八號','8號阿薩姆','八號阿薩姆','阿薩姆8號']
 });
 function route(name,push=true,area='全部',category='全部'){
-  if(!['home','regions','finder','places'].includes(name))name='home';
+  if(!['home','regions','finder','places','wiki'].includes(name))name='home';
   if(name==='places')renderPlaces(category,area);
+  if(name==='wiki')renderWiki();
   document.querySelectorAll('.view').forEach(view=>view.classList.remove('active'));
   document.getElementById('view-'+name).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(button=>{const active=button.dataset.route===name;button.classList.toggle('active',active);if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
-  if(push)history.pushState({route:name},'',name==='places'?placesHash():'#'+name);
+  if(push)history.pushState({route:name},'',name==='places'?placesHash():name==='wiki'?'#wiki/'+encodeURIComponent(wikiId):'#'+name);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function restoreRouteFromHash(){
   const [name,query='']=(location.hash||'#home').slice(1).split('?'),params=new URLSearchParams(query);
+  if(name.startsWith('wiki/')){
+    try{wikiId=decodeURIComponent(name.slice(5))}catch{wikiId=''}
+    route('wiki',false);return;
+  }
   route(name,false,params.get('area')||'全部',params.get('category')||'全部');
 }
+// 茶知識文章：第一次進入 #wiki/<id> 才讀取 wiki-data.json，之後重用；失敗時清掉快取以便重試。
+let wikiId='',wikiDataPromise=null;
+function loadWikiData(){
+  if(!wikiDataPromise)wikiDataPromise=fetch('./wiki-data.json').then(response=>{if(!response.ok)throw new Error('HTTP '+response.status);return response.json()}).catch(error=>{wikiDataPromise=null;throw error});
+  return wikiDataPromise;
+}
+async function renderWiki(){
+  const box=document.getElementById('wikiArticle'),id=wikiId;
+  box.innerHTML='<p class="wiki-message">載入中…</p>';
+  let data;
+  try{data=await loadWikiData()}
+  catch{
+    if(id!==wikiId)return;
+    box.innerHTML='<div class="wiki-message"><p>知識資料暫時無法讀取。</p><button class="btn-dark" type="button" id="wikiRetry">重試</button></div>';
+    document.getElementById('wikiRetry').addEventListener('click',renderWiki);
+    return;
+  }
+  if(id!==wikiId)return;
+  const page=data.pages.find(item=>item.id===id);
+  if(!page){
+    box.innerHTML='<div class="wiki-message"><p>找不到這篇文章。</p><button class="btn-dark" type="button" id="wikiHome">回首頁</button></div>';
+    document.getElementById('wikiHome').addEventListener('click',()=>route('home'));
+    return;
+  }
+  // html 由建置腳本的 renderMarkdown 產生，原始 HTML 已跳脫，內容只來自 repo 內的 wiki。
+  box.innerHTML=`<p class="wiki-meta">更新於 ${escapePlaceText(page.updated)}</p>${page.html}`;
+}
+document.getElementById('wikiArticle').addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#wiki/"]');
+  if(!link)return;
+  event.preventDefault();
+  try{wikiId=decodeURIComponent(link.getAttribute('href').slice(6))}catch{wikiId=''}
+  route('wiki');
+});
 document.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>route(b.dataset.route)));
 window.addEventListener('popstate',restoreRouteFromHash);
 function normalizeFinderInput(text){
