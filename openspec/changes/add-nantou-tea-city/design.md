@@ -82,8 +82,8 @@
 ### 8. 移除靜態地圖
 `.map-card` 的 HTML、CSS 和 `assets/brand/region-map.png` 被場景取代後就沒有用了，一起移除。部署流程會複製整個 `assets/`，所以不需要改 workflow。
 
-### 9. 首頁按鈕
-在 `hero-actions` 的「以茶會友」之後加 `<button class="btn-ghost" data-route="regions">走進南投茶城</button>`，順序變成：開始尋茶、以茶會友、走進南投茶城、尋訪茶鄉、嚴選茗家。原按鈕的名稱與相對順序不變。
+### 9. 不新增首頁按鈕（2026-12-18 使用者決定移除「走進南投茶城」）
+茶城的入口就是導覽列與首頁原有的「尋訪茶鄉」按鈕。首頁按鈕維持 以茶會友 change 之後的狀態：開始尋茶、以茶會友、尋訪茶鄉、嚴選茗家。
 
 ### 10. 測試
 - Node：`tests/tea-data.test.mjs` 加一項，從 `index.html` 擷取 `citySpots` 與 `regions`，檢查鍵完全一致、座標在 5～95 之間、圖形類型有效。
