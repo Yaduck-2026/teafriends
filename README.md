@@ -1,0 +1,45 @@
+# 以茶會友｜teafriends
+
+南投 AI 尋茶與茶知識網站。以「南投尋茶」（tea-taica）為基底，整併「茶名有解」（tea-name-wiki）的茶知識 wiki。
+
+- 網站：`index.html`（原生 HTML／CSS／JS，沒有前端建置步驟），圖片在 `assets/`。
+- 茶知識：`wiki/` 下的 Markdown 是唯一主檔；網站執行時讀取由它產生的 `wiki-data.json`。
+- 規劃與規格：`openspec/`。
+
+## 需求
+
+Node.js 20 以上（只用內建模組，不需要 `npm install`）。
+
+## 指令
+
+| 指令 | 用途 |
+|---|---|
+| `npm run wiki:check` | 檢查 wiki 結構（frontmatter、id、來源、連結、索引）；不判定茶知識真偽，也不連網 |
+| `npm run build` | 先檢查，再產生 `wiki-data.json`（只收錄可公開的頁面） |
+| `npm test` | 檢查器與建置腳本的測試 |
+
+`wiki-data.json` 是產生出來的檔案，不提交進 git；部署時由 GitHub Actions 產生。
+
+## 本機預覽
+
+文章頁（`#wiki/<id>`）要用 fetch 讀取 `wiki-data.json`，所以需要透過本機伺服器開啟，不能直接雙擊 HTML：
+
+```sh
+npm run build
+npx serve .          # 或：python -m http.server 8000
+```
+
+然後開啟伺服器顯示的網址，例如 `http://localhost:3000/#wiki/light-and-roasted-styles`。直接雙擊 `index.html` 時，首頁、開始尋茶、尋訪茶鄉、嚴選茗家仍可正常使用，只有文章頁會顯示「知識資料暫時無法讀取」。
+
+## 維護 wiki
+
+規則在 `docs/wiki/`：先讀 `docs/wiki/AGENTS.md`（開頭有 teafriends 適用說明），再看 `docs/wiki/content-guide.md` 和 `docs/wiki/templates/`。新增或修改頁面後執行 `npm run wiki:check`，並在 `wiki/log.md` 追加紀錄。
+
+## 部署
+
+推送到 `main` 後，`.github/workflows/pages.yml` 會執行 `npm test` 和 `npm run build`，再把 `index.html`、`.nojekyll`、`assets/`、`wiki-data.json` 部署到 GitHub Pages。任一步驟失敗就不部署，線上維持上一版。
+
+## 來源
+
+- 網站基底：南投尋茶 tea-taica（原 repo 不修改）。
+- 茶知識：茶名有解 tea-name-wiki，2026-12-18 整併（原 repo 不修改，之後不再同步）。
