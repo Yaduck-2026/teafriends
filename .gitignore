@@ -4,3 +4,4 @@ reference/
 _site/
 .DS_Store
 Thumbs.db
+wiki-data.json.hidden

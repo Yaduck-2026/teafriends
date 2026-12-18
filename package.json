@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "description": "以茶會友：南投尋茶與茶知識 wiki",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "wiki:check": "node scripts/wiki-check.mjs",
     "build": "node scripts/build-wiki-data.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser/run.mjs"
   }
 }

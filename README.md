@@ -19,6 +19,32 @@ Node.js 20 以上（只用內建模組，不需要 `npm install`）。
 | `npm run wiki:check` | 檢查 wiki 結構（frontmatter、id、來源、連結、索引）；不判定茶知識真偽，也不連網 |
 | `npm run build` | 先檢查，再產生 `wiki-data.json`（只收錄可公開的頁面） |
 | `npm test` | 檢查器、建置腳本、茶款資料一致性，以及以茶會友計分（`tests/quiz-core.test.mjs`）的測試 |
+| `npm run test:browser` | 用無頭 Chrome／Edge 實際操作網站的檢查（見下方「瀏覽器檢查」），約 1～2 分鐘 |
+
+## 瀏覽器檢查
+
+`tests/browser/` 用 Chrome DevTools Protocol 驅動本機的無頭 Chrome 或 Edge，實際點選網站並逐項檢查，不需要安裝任何套件。需要 **Node.js 22 以上**（內建 WebSocket）。
+
+```sh
+npm run test:browser                 # 全部
+npm run test:browser -- city quiz    # 只跑指定項目
+```
+
+執行器（`tests/browser/run.mjs`）會先建置 `wiki-data.json`，再啟動本機伺服器，依序執行下列檢查，最後關閉伺服器。任何一項沒通過時，結束碼為 1。
+
+| 檢查 | 內容 |
+|---|---|
+| `base` | 尋茶的 7 組輸入和原站逐字相同、各頁面切換、店家篩選和原站相同、圖片全部載入、沒有內嵌 base64 圖片 |
+| `wiki` | 文章頁（`#wiki/<id>`）的讀取、站內與外部連結、找不到文章、非公開頁、資料檔讀取失敗與重試 |
+| `quiz` | 以茶會友：入口、作答與返回、鍵盤、確認與修正、同分、三種茶系卡、店家與延伸閱讀連結、分享連結、圖片下載、讀取失敗與重試 |
+| `city` | 南投茶城：插畫、8 個地標（1280px 與 390px 不重疊）、介紹卡不遮住地標、小精靈進場與移動、暫停動畫、減少動態效果、鍵盤、首頁按鈕順序 |
+| `mobile` | 390px 寬度下各主要畫面沒有水平捲動 |
+
+- **比對對象**：`base`、`city`、`quiz` 會和原本的 tea-taica 網站比對。有 `reference/tea-taica-main/`（不在 git 中）時用本機副本，否則用線上的 https://yaduck-2026.github.io/tea-taica/ ，也可以用 `ORIGINAL_URL` 指定。
+- **檢查線上版**：設定 `BASE_URL=https://yaduck-2026.github.io/teafriends/` 就會改檢查該網址，不啟動本機伺服器。但 `wiki`、`quiz` 中「暫時移走 `wiki-data.json`」的讀取失敗檢查，只對本機有效。
+- **注意**：`wiki`、`quiz` 會暫時把 `wiki-data.json` 改名成 `wiki-data.json.hidden`，結束時會還原。如果中途強制中斷，請把它改回來，或重新執行 `npm run build`。
+- 其他環境變數：`CHROME_PATH` 指定瀏覽器路徑；`VERBOSE=1` 列出每一項通過的檢查。截圖與下載的圖片放在系統暫存資料夾，路徑會顯示在輸出開頭。
+- 這些檢查不在 GitHub Actions 部署流程裡，修改畫面後請在本機執行。
 
 `wiki-data.json` 是產生出來的檔案，不提交進 git；部署時由 GitHub Actions 產生。
 
