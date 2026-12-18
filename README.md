@@ -4,6 +4,7 @@
 
 - 網站：`index.html`（原生 HTML／CSS／JS，沒有前端建置步驟），圖片在 `assets/`。
 - 茶知識：`wiki/` 下的 Markdown 是唯一主檔；網站執行時讀取由它產生的 `wiki-data.json`。
+- 南投茶城（`#regions`）：尋訪茶鄉頁上方的互動場景，見下方「南投茶城」。
 - 以茶會友（`#quiz`）：6 題情境測驗，確認口味後得到六大茶系之一的茶系卡，可以分享連結或下載圖片。題目、計分與分享代碼在 `assets/js/quiz-core.js`（純函式，網頁與測試共用）；茶系定義與主要產區在 `config/tea-systems.json`，建置時寫進 `wiki-data.json`。
 - 規劃與規格：`openspec/`。
 
@@ -35,6 +36,14 @@ npx serve .          # 或：python -m http.server 8000
 ## 維護 wiki
 
 規則在 `docs/wiki/`：先讀 `docs/wiki/AGENTS.md`（開頭有 teafriends 適用說明），再看 `docs/wiki/content-guide.md` 和 `docs/wiki/templates/`。新增或修改頁面後執行 `npm run wiki:check`，並在 `wiki/log.md` 追加紀錄。
+
+## 南投茶城
+
+尋訪茶鄉頁（`#regions`）一進入就是南投茶城：SVG 示意場景＋8 個茶鄉地標按鈕，點選後地標亮起、茶茶小精靈移過去，並打開介紹卡（特色、主要品種、網站收錄的茶款、店家連結）。動畫可以暫停；系統開啟「減少動態效果」時預設不播放。首頁的「走進南投茶城」與「尋訪茶鄉」都連到這一頁。
+
+- 茶鄉資料只有一份：`index.html` 的 `regions`（茶鄉卡、地標與介紹卡共用）。
+- 地標位置在 `index.html` 的 `citySpots`：以鄉鎮全名為鍵，`x`、`y` 是場景寬、高的百分比（5～95），`icon` 是地標圖形（`pavilion`、`field`、`mountain-mist`、`house-cup`、`lake-cup`、`mountain-twin`、`mountain-high`）。場景的 SVG viewBox 是 1600×1000，所以 `(x, y)` 對應 SVG 座標 `(x×16, y×10)`。調整後執行 `npm test`，會檢查地標和 `regions` 一致、座標在範圍內。
+- 場景是簡化示意配置，不是比例正確的地圖。
 
 ## 以茶會友的計分
 
