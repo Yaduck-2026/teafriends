@@ -40,7 +40,8 @@
 
 - [x] 5.1 更新 `.github/workflows/pages.yml`：加入 setup-node（Node 22），執行 `npm test && npm run build`，把 `index.html`、`.nojekyll`、`assets/`、`wiki-data.json` 複製到 `_site`；驗證：在本機依 workflow 相同的指令組出 `_site/`，用本機伺服器開啟後首頁、尋茶、文章頁都正常
   - 2026-12-18：本機依 workflow 的指令組出 `_site/`（39 個檔案，4.5 MB），用另一個 port 開啟：基底檢查全部與原檔一致，wiki-reader 21 項全部 PASS。GitHub Actions 本身（setup-node、Pages actions）要到 5.2 推送後才會實際執行。`_site/` 已列入 `.gitignore`。
-- [ ] 5.2 經使用者同意後推送到 GitHub，確認 Actions 成功，線上網站的圖片、尋茶與 `#wiki/light-and-roasted-styles` 都正常；驗證：線上實測結果記錄在本任務下方
+- [x] 5.2 經使用者同意後推送到 GitHub，確認 Actions 成功，線上網站的圖片、尋茶與 `#wiki/light-and-roasted-styles` 都正常；驗證：線上實測結果記錄在本任務下方
+  - 2026-12-18：使用者同意後，以 3 個 commit（a9d88b5、64c7dff、5ea19bc）推送到 `main`，Actions run 50311844399 成功。用 headless Chrome 測 https://yaduck-2026.github.io/teafriends/ ：尋茶結果、無效輸入提示、鹿谷店家篩選都和線上 tea-taica 原站完全相同；`#wiki/light-and-roasted-styles` 正常顯示，站內連結可切換到 `#wiki/moa-flavor-wheel`；強制載入後 23/23 店家 logo 正常；favicon、`wiki-data.json` 都回應 200；沒有失敗請求或 JS 例外。
 
 ## Workflow follow-up
 
