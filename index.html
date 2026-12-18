@@ -145,6 +145,10 @@
     @media(max-width:820px){.topbar{height:auto;min-height:76px;flex-wrap:wrap;gap:12px;padding:14px 0}header nav{display:flex;width:100%;gap:4px;flex-wrap:wrap}.nav-btn{flex:1;padding:9px 8px;white-space:nowrap}}
     @media(max-width:650px){.places-grid{grid-template-columns:1fr;gap:16px}.places-toolbar{padding:18px}.place-filter{padding:9px 16px}.place-card{padding:22px}.places-view .page-top{gap:18px}}
 
+    /* 尋茶結果：南投非主要產區的茶系提示 */
+    .region-notice{margin:8px 0 0;color:var(--amber);font-size:.8rem;line-height:1.6}
+    .winner .region-notice{color:#e8c98f}
+
     /* 茶知識文章頁：內容來自 wiki-data.json，沿用紙色卡片與森林綠。 */
     .wiki-article{max-width:820px;padding:38px 44px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--paper);box-shadow:var(--soft);overflow-wrap:anywhere}
     .wiki-article h1{margin:0 0 6px;color:var(--forest);font-family:"Noto Serif TC",serif;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.4}
@@ -286,16 +290,16 @@
 
 <script>
 const teas=[
-{id:"T001",name:"鹿谷凍頂烏龍茶",area:"鹿谷",category:"烏龍茶",bitterness:2,astringency:2,aroma:4,aftertaste:5,description:"鹿谷代表性茶品。傳統凍頂風格重視發酵與焙火，茶湯厚實、香氣沉穩，回甘表現明顯。"},
-{id:"T002",name:"松柏長青茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"名間松柏嶺一帶代表性茶品，整體風格清香順口，適合偏好低苦澀的人。"},
-{id:"T003",name:"金萱烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"以金萱品種製成的清香型烏龍，口感柔順、香氣甜潤，適合怕苦澀的飲茶者。"},
-{id:"T004",name:"四季春烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:5,aftertaste:3,description:"四季春香氣奔放、清新，入口俐落，適合把香氣放在第一順位的人。"},
-{id:"T005",name:"杉林溪烏龍茶",area:"竹山",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"杉林溪茶區位於竹山，茶湯常呈清甜細緻，回甘感明顯。"},
-{id:"T006",name:"玉山烏龍茶",area:"信義",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"信義茶區的高山烏龍風格清醇柔和，香氣與回甘均衡。"},
-{id:"T007",name:"合歡山高冷茶",area:"仁愛",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"仁愛高海拔茶區代表茶款，風格著重清甜、細緻與明顯回甘。"},
-{id:"T008",name:"日月潭紅玉紅茶（臺茶18號）",area:"魚池",category:"紅茶",bitterness:2,astringency:2,aroma:5,aftertaste:4,description:"魚池代表紅茶之一，紅玉具有肉桂、薄荷般特殊香氣，辨識度高。"},
-{id:"T009",name:"日月潭紅韻紅茶（臺茶21號）",area:"魚池",category:"紅茶",bitterness:1,astringency:2,aroma:5,aftertaste:4,description:"紅韻具花果香，茶湯甘甜鮮爽，適合重視明亮香氣的人。"},
-{id:"T010",name:"日月潭阿薩姆紅茶（臺茶8號）",area:"魚池",category:"紅茶",bitterness:3,astringency:3,aroma:4,aftertaste:4,description:"魚池重要紅茶品種之一，茶味存在感較高，香氣與回韻均衡。"}
+{id:"T001",name:"鹿谷凍頂烏龍茶",area:"鹿谷",category:"烏龍茶",bitterness:2,astringency:2,aroma:4,aftertaste:5,description:"鹿谷代表性茶品。傳統凍頂風格重視發酵與焙火，茶湯厚實、香氣沉穩，回甘表現明顯。",system:"roasted-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=3784&print=Y",note:"茶改場以凍頂烏龍茶為焙香型球形烏龍茶的代表；屬中度發酵、中度烘焙、具焙火香的典型做法。"}},
+{id:"T002",name:"松柏長青茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"名間松柏嶺一帶代表性茶品，整體風格清香順口，適合偏好低苦澀的人。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"名間以半球形部分發酵茶為主，依輕發酵、清香的典型風格歸入清香型球形烏龍茶。"}},
+{id:"T003",name:"金萱烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"以金萱品種製成的清香型烏龍，口感柔順、香氣甜潤，適合怕苦澀的飲茶者。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"名間以臺茶12號（金萱）產製半球形部分發酵茶，依輕發酵、清香的典型風格歸入清香型球形烏龍茶。"}},
+{id:"T004",name:"四季春烏龍茶",area:"名間",category:"烏龍茶",bitterness:1,astringency:1,aroma:5,aftertaste:3,description:"四季春香氣奔放、清新，入口俐落，適合把香氣放在第一順位的人。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"名間以四季春產製半球形部分發酵茶，依輕發酵、清香的典型風格歸入清香型球形烏龍茶。"}},
+{id:"T005",name:"杉林溪烏龍茶",area:"竹山",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"杉林溪茶區位於竹山，茶湯常呈清甜細緻，回甘感明顯。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=3783&print=Y",note:"茶改場以高山烏龍茶為清香型球形烏龍茶的代表，竹山屬高山烏龍茶主產地。"}},
+{id:"T006",name:"玉山烏龍茶",area:"信義",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:4,description:"信義茶區的高山烏龍風格清醇柔和，香氣與回甘均衡。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=3783&print=Y",note:"茶改場以高山烏龍茶為清香型球形烏龍茶的代表，信義屬高山烏龍茶主產地。"}},
+{id:"T007",name:"合歡山高冷茶",area:"仁愛",category:"烏龍茶",bitterness:1,astringency:1,aroma:4,aftertaste:5,description:"仁愛高海拔茶區代表茶款，風格著重清甜、細緻與明顯回甘。",system:"light-oolong",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=3783&print=Y",note:"茶改場以高山烏龍茶為清香型球形烏龍茶的代表，仁愛屬高山烏龍茶主產地。"}},
+{id:"T008",name:"日月潭紅玉紅茶（臺茶18號）",area:"魚池",category:"紅茶",bitterness:2,astringency:2,aroma:5,aftertaste:4,description:"魚池代表紅茶之一，紅玉具有肉桂、薄荷般特殊香氣，辨識度高。",system:"black",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"茶改場以日月潭紅茶為台灣紅茶的代表；魚池以臺茶18號等品種產製條形紅茶。"}},
+{id:"T009",name:"日月潭紅韻紅茶（臺茶21號）",area:"魚池",category:"紅茶",bitterness:1,astringency:2,aroma:5,aftertaste:4,description:"紅韻具花果香，茶湯甘甜鮮爽，適合重視明亮香氣的人。",system:"black",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"茶改場以日月潭紅茶為台灣紅茶的代表；魚池少量種植臺茶21號產製條形紅茶。"}},
+{id:"T010",name:"日月潭阿薩姆紅茶（臺茶8號）",area:"魚池",category:"紅茶",bitterness:3,astringency:3,aroma:4,aftertaste:4,description:"魚池重要紅茶品種之一，茶味存在感較高，香氣與回韻均衡。",system:"black",systemBasis:{url:"https://www.tbrs.gov.tw/ws.php?id=4748&print=Y",note:"茶改場以日月潭紅茶為台灣紅茶的代表；魚池以臺茶8號等大葉種產製條形紅茶。"}}
 ];
 // 茶名參考沿用既有茶品的示範風味分數；明確描述與快速選項優先。
 // 紅水烏龍以傳統凍頂風格作相近參考，不與「紅烏龍」混用。
@@ -322,6 +326,8 @@ const regions=[
 {name:"信義鄉",varieties:"青心烏龍",feature:"玉山高山茶",color:"#9f5d52"},
 {name:"仁愛鄉",varieties:"青心烏龍",feature:"合歡山／清境／翠峰高山茶",color:"#667c55"}
 ];
+// 南投非主要產區的茶系提示；內容須與 config/tea-systems.json 產生的文字一致（tests/tea-data.test.mjs 檢查）。
+const teaSystemNotices={"green":"南投非主要產區，目前主要產區為新北三峽。","pouchong":"南投非主要產區，目前主要產區為新北、臺北。","oriental-beauty":"南投非主要產區，目前主要產區為新北、桃園、新竹、苗栗。"};
 const labels={bitterness:"苦度",astringency:"澀度",aroma:"香氣",aftertaste:"回甘"};
 const selectedQuick={};
 const rules={
@@ -662,7 +668,7 @@ function renderResults(p,context={}){
   grid.innerHTML=ranked.map((t,i)=>`<article class="tea-card ${!referenceOnly&&i===0&&!t.tied?'winner':''}">
     <div class="rank">${referenceOnly?'風味參考':t.tied?(t.rank===1?'並列首選':`並列第 ${t.rank} 名`):context.drinkingContext?(i===0?'風味首選':'風味推薦 '+t.rank):(t.rank===1?'第一推薦':'TOP '+t.rank)}</div>
     <h3>${teaCardTitle(t.name)}</h3>
-    <div class="meta"><span>南投・${t.area}</span><span>｜</span><span>${t.category}</span></div>
+    <div class="meta"><span>南投・${t.area}</span><span>｜</span><span>${t.category}</span></div>${teaSystemNotices[t.system]?`<p class="region-notice">${teaSystemNotices[t.system]}</p>`:''}
     ${referenceOnly?'':`<div class="score-row"><span class="score ${equalMatches?'score-equal':''}">${equalMatches?'同等符合':t.match+'%'}</span><span class="score-label">風味符合度</span></div>`}
     <div class="flavor-profile">${flavorRow('苦度',t.bitterness)}${flavorRow('澀度',t.astringency)}${flavorRow('香氣',t.aroma)}${flavorRow('回甘',t.aftertaste)}</div>
     <p class="reason">${referenceOnly?t.description:reasonFor(t,p,context)}</p>

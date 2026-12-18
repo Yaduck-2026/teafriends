@@ -1,0 +1,8 @@
+[
+  { "id": "green", "name": "台灣綠茶", "flavors": ["青香"], "basisUrl": "https://example.org/a", "mainRegions": ["新北"], "nantouIsMain": false, "regionBasisUrl": "https://example.org/a", "wikiIds": ["concept-b"] },
+  { "id": "pouchong", "name": "清香型條形包種茶", "flavors": ["花香"], "basisUrl": "https://example.org/a", "mainRegions": ["新北"], "nantouIsMain": false, "regionBasisUrl": "https://example.org/a", "wikiIds": ["concept-a"] },
+  { "id": "light-oolong", "name": "清香型球形烏龍茶", "flavors": ["花香", "甜香"], "basisUrl": "https://example.org/a", "mainRegions": ["南投", "嘉義"], "nantouIsMain": true, "regionBasisUrl": "https://example.org/a", "wikiIds": ["concept-a", "concept-b", "draft-c"] },
+  { "id": "roasted-oolong", "name": "焙香型球形烏龍茶", "flavors": ["焙香"], "basisUrl": "https://example.org/a", "mainRegions": ["南投"], "nantouIsMain": true, "regionBasisUrl": "https://example.org/a", "wikiIds": ["concept-a"] },
+  { "id": "oriental-beauty", "name": "東方美人茶", "flavors": ["果香", "甜香"], "basisUrl": "https://example.org/a", "mainRegions": ["新竹", "苗栗"], "nantouIsMain": false, "regionBasisUrl": "https://example.org/a", "wikiIds": ["src-a"] },
+  { "id": "black", "name": "台灣紅茶", "flavors": ["果香", "甜香"], "basisUrl": "https://example.org/a", "mainRegions": ["南投"], "nantouIsMain": true, "regionBasisUrl": "https://example.org/a", "wikiIds": ["concept-b"] }
+]

@@ -62,3 +62,49 @@ test('draft pages are never output, even if published pages exist around them', 
   const data = build();
   assert.ok(!JSON.stringify(data).includes('草稿內容不得公開'));
 });
+
+// --- tea systems -------------------------------------------------------------
+const editSystems = edit => ({ 'config/tea-systems.json': t => JSON.stringify(edit(JSON.parse(t))) });
+const system = (data, id) => data.teaSystems.find(s => s.id === id);
+
+test('six tea systems are output with region fields', () => {
+  const data = build();
+  assert.deepEqual(data.teaSystems.map(s => s.id), ['green', 'pouchong', 'light-oolong', 'roasted-oolong', 'oriental-beauty', 'black']);
+  for (const s of data.teaSystems) for (const key of ['id', 'name', 'flavors', 'basisUrl', 'mainRegions', 'regionNotice', 'readings']) assert.ok(key in s, `${s.id} missing ${key}`);
+});
+
+test('published and draft readings mixed: only published are output, with titles', () => {
+  assert.deepEqual(system(build(), 'light-oolong').readings, [{ id: 'concept-a', title: '概念 A' }, { id: 'concept-b', title: '概念 B' }]);
+});
+
+test('reading id that does not exist fails and names system and id', () => {
+  const dir = makeProject(editSystems(s => { s[0].wikiIds = ['no-such-page']; return s; }));
+  assert.throws(() => buildWikiData(dir), /green.*no-such-page/);
+});
+
+test('more than 3 readings fails', () => {
+  const dir = makeProject(editSystems(s => { s[0].wikiIds = ['concept-a', 'concept-b', 'src-a', 'draft-c']; return s; }));
+  assert.throws(() => buildWikiData(dir), /green.*1～3/);
+});
+
+test('only draft readings: build succeeds with a warning and empty readings', () => {
+  const { data, warnings } = buildWikiData(makeProject(editSystems(s => { s[0].wikiIds = ['draft-c']; return s; })));
+  assert.deepEqual(system(data, 'green').readings, []);
+  assert.ok(warnings.some(w => w.includes('green')));
+});
+
+test('missing region basis fails', () => {
+  const dir = makeProject(editSystems(s => { delete s[4].regionBasisUrl; return s; }));
+  assert.throws(() => buildWikiData(dir), /oriental-beauty.*主要產區依據/);
+});
+
+test('region notice format: shown only when Nantou is not a main region', () => {
+  const data = build();
+  assert.equal(system(data, 'oriental-beauty').regionNotice, '南投非主要產區，目前主要產區為新竹、苗栗。');
+  assert.equal(system(data, 'light-oolong').regionNotice, null);
+});
+
+test('wrong number of systems fails', () => {
+  const dir = makeProject(editSystems(s => s.slice(0, 5)));
+  assert.throws(() => buildWikiData(dir), /六個/);
+});

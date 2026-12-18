@@ -117,3 +117,12 @@ provenance: "operation-log"
 - 內容變更只有一處：[使用者更新政策](sources/user-update-policy.md)與[手動更新政策](syntheses/manual-update-policy.md)指向規則文件的連結，從根目錄的 `AGENTS.md` 改成 `docs/wiki/AGENTS.md`。茶知識內容未變。
 - 未整併：raw 原件與 `raw/manifest.json`、`docs/legacy/`、管理後台、教學簡報網站、JSON v1 歷史資料、圖片出處檔。因此檢查器不驗證 raw hashes，指向 raw 的連結在公開資料中只顯示文字；本紀錄先前指向管理後台文件的連結，在 teafriends 中是失效的歷史連結（只列警告）。
 - 限制：只做檔案整併與結構檢查，沒有重新查證外部來源，也沒有連網。check（`npm run wiki:check`）：23 頁、0 errors，警告為 raw 連結、log 歷史連結與原文未封存。
+
+## [2026-12-18] ingest | 六大茶系、主要產區與南投茶款（add-tea-system-data）
+
+- 依使用者授權上網查官方來源，研究紀錄見 `research/2026-12-18-tea-systems.md`。舊網域 tres.gov.tw 連不上，改讀新網域 tbrs.gov.tw 的對應頁面；茶改場 2024 年教材 PDF 因本機無法轉檔而沒有讀取。
+- 新增 7 個來源頁（草稿，只存 `raw/references/` 定位紀錄、不封存原文）：[特色茶分類（茶改場官網版）](sources/tbrs-tea-classification.md)、[東方美人茶](sources/tbrs-oriental-beauty.md)、[文山包種茶](sources/tbrs-wenshan-pouchong.md)、[碧螺春綠茶](sources/tbrs-biluochun-green-tea.md)、[高山烏龍茶](sources/tbrs-high-mountain-oolong.md)、[凍頂烏龍茶](sources/tbrs-dongding-oolong.md)、[中南部各茶區特色說明](sources/tbrs-central-south-tea-regions.md)。
+- 新增 3 個茶系頁（草稿）：[台灣紅茶](tea-types/taiwan-black-tea.md)、[清香型條形包種茶](tea-types/pouchong-tea.md)、[台灣綠茶](tea-types/taiwan-green-tea.md)。依使用者要求，新頁一律由使用者審核後才改為 published（比本規則的 AI 複核後即可發布更嚴格）。
+- 主要結論：綠茶、條形包種、東方美人的官方產區都不在南投；清香型球形烏龍、焙香型球形烏龍（以凍頂為代表）、台灣紅茶的主要產區包含南投。
+- 未找到：東方美人、條形包種在南投產製的官方佐證；綠茶只有農業部 2012 年一則「名間產銷班產製綠茶供應飲料廠商」的間接資料。使用者決定這三個茶系都不收錄南投茶款，只顯示「南投非主要產區」提示。
+- 限制：茶改場頁面沒有標示發布日期；「南投茶區說明沒有提到某茶類」只代表該文未提及，不等於證明南投完全沒有產製。既有頁面未修改、未重新查證。check：33 頁、0 errors。

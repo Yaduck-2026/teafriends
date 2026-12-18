@@ -30,6 +30,9 @@ provenance: "local-index"
 ## 茶類
 
 - [六大茶類入門：名稱看顏色，分辨靠製程](tea-types/six-tea-types.md)：綠、白、黃、青、紅、黑依成品色澤與湯色命名，要分辨則看製程；台灣特色茶的六類風味輪是另一套分類。
+- （草稿）[台灣紅茶：為什麼說南投是主要產區？](tea-types/taiwan-black-tea.md)：全發酵的紅茶在台灣以中部南投為主要產區，魚池、埔里的日月潭紅茶是代表。
+- （草稿）[清香型條形包種茶：北部的條形茶，和南投的球形茶差在哪？](tea-types/pouchong-tea.md)：以文山包種為代表的條形包種，主要產在新北與臺北；南投多做球形茶。
+- （草稿）[台灣綠茶：不發酵的茶，主要產在北部](tea-types/taiwan-green-tea.md)：台灣綠茶以三峽碧螺春為代表，主要產區在北部；南投的茶區說明中沒有列出綠茶。
 
 ## 特色製法／茶款
 
@@ -65,4 +68,11 @@ provenance: "local-index"
 - [國產農漁畜產品教材：臺灣特色茶（2024 年 9 月出版）](sources/tbrs-taiwan-tea-handout.md)：茶改場兩頁式教材：六類特色茶與風味輪、高山茶定義、東方美人與著蜒、杯泡與茶壺泡法。
 - [龍鳳峽・杉林溪・114春商品頁](sources/teawei-longfengxia.md)：茗川茶葉的商品頁；只用來說明「杉林溪龍鳳峽」作為產地標示的寫法。
 - [使用者的手動更新指示](sources/user-update-policy.md)：直接訊息要求手動發出搜尋指示後才更新 TeaWIKI。
+- （草稿）[臺灣特色茶分類及加工製程簡介（茶改場官網版）](sources/tbrs-tea-classification.md)：茶改場官網上的特色茶分類簡介，本站用來補記綠茶與紅茶的主要產區句子。
+- （草稿）[東方美人茶（茶改場）](sources/tbrs-oriental-beauty.md)：茶改場的東方美人茶介紹：主要產區在新北、桃園、新竹、苗栗一帶。
+- （草稿）[文山包種茶（茶改場）](sources/tbrs-wenshan-pouchong.md)：茶改場的文山包種茶介紹：產區在新北市與臺北市，以清香、花香為特色。
+- （草稿）[碧螺春綠茶（茶改場）](sources/tbrs-biluochun-green-tea.md)：茶改場的碧螺春綠茶介紹：三峽是臺灣僅剩的專業炒菁綠茶產區。
+- （草稿）[高山烏龍茶（茶改場）](sources/tbrs-high-mountain-oolong.md)：茶改場的高山烏龍茶介紹：主產於南投、臺中、嘉義的高海拔茶區。
+- （草稿）[凍頂烏龍茶（茶改場）](sources/tbrs-dongding-oolong.md)：茶改場的凍頂烏龍茶介紹：原產南投鹿谷，中度發酵、中度烘焙。
+- （草稿）[中南部各茶區特色說明（茶改場）](sources/tbrs-central-south-tea-regions.md)：茶改場說明中南部茶區的品種與產製茶類，可用來看南投各茶區主要做哪些茶。
 

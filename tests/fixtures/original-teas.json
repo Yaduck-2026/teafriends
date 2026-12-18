@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T001",
+    "name": "鹿谷凍頂烏龍茶",
+    "area": "鹿谷",
+    "category": "烏龍茶",
+    "bitterness": 2,
+    "astringency": 2,
+    "aroma": 4,
+    "aftertaste": 5,
+    "description": "鹿谷代表性茶品。傳統凍頂風格重視發酵與焙火，茶湯厚實、香氣沉穩，回甘表現明顯。"
+  },
+  {
+    "id": "T002",
+    "name": "松柏長青茶",
+    "area": "名間",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 4,
+    "aftertaste": 4,
+    "description": "名間松柏嶺一帶代表性茶品，整體風格清香順口，適合偏好低苦澀的人。"
+  },
+  {
+    "id": "T003",
+    "name": "金萱烏龍茶",
+    "area": "名間",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 4,
+    "aftertaste": 4,
+    "description": "以金萱品種製成的清香型烏龍，口感柔順、香氣甜潤，適合怕苦澀的飲茶者。"
+  },
+  {
+    "id": "T004",
+    "name": "四季春烏龍茶",
+    "area": "名間",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 5,
+    "aftertaste": 3,
+    "description": "四季春香氣奔放、清新，入口俐落，適合把香氣放在第一順位的人。"
+  },
+  {
+    "id": "T005",
+    "name": "杉林溪烏龍茶",
+    "area": "竹山",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 4,
+    "aftertaste": 5,
+    "description": "杉林溪茶區位於竹山，茶湯常呈清甜細緻，回甘感明顯。"
+  },
+  {
+    "id": "T006",
+    "name": "玉山烏龍茶",
+    "area": "信義",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 4,
+    "aftertaste": 4,
+    "description": "信義茶區的高山烏龍風格清醇柔和，香氣與回甘均衡。"
+  },
+  {
+    "id": "T007",
+    "name": "合歡山高冷茶",
+    "area": "仁愛",
+    "category": "烏龍茶",
+    "bitterness": 1,
+    "astringency": 1,
+    "aroma": 4,
+    "aftertaste": 5,
+    "description": "仁愛高海拔茶區代表茶款，風格著重清甜、細緻與明顯回甘。"
+  },
+  {
+    "id": "T008",
+    "name": "日月潭紅玉紅茶（臺茶18號）",
+    "area": "魚池",
+    "category": "紅茶",
+    "bitterness": 2,
+    "astringency": 2,
+    "aroma": 5,
+    "aftertaste": 4,
+    "description": "魚池代表紅茶之一，紅玉具有肉桂、薄荷般特殊香氣，辨識度高。"
+  },
+  {
+    "id": "T009",
+    "name": "日月潭紅韻紅茶（臺茶21號）",
+    "area": "魚池",
+    "category": "紅茶",
+    "bitterness": 1,
+    "astringency": 2,
+    "aroma": 5,
+    "aftertaste": 4,
+    "description": "紅韻具花果香，茶湯甘甜鮮爽，適合重視明亮香氣的人。"
+  },
+  {
+    "id": "T010",
+    "name": "日月潭阿薩姆紅茶（臺茶8號）",
+    "area": "魚池",
+    "category": "紅茶",
+    "bitterness": 3,
+    "astringency": 3,
+    "aroma": 4,
+    "aftertaste": 4,
+    "description": "魚池重要紅茶品種之一，茶味存在感較高，香氣與回韻均衡。"
+  }
+]
