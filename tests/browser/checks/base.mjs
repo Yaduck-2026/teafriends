@@ -19,6 +19,23 @@ export async function run({ base, original }) {
       const ours = await finder(base, input), theirs = await finder(original, input);
       ok(`尋茶「${input}」和原站相同`, ours === theirs, ours.split('\n')[0]);
     }
+    // 強度說法（fix-finder-strength-phrases）：這些輸入刻意和原站不同。
+    const taste = async input => {
+      await finder(base, input);
+      return b.evaluate(`({shown:document.getElementById('resultsPanel').classList.contains('show'),top:document.querySelector('#resultsGrid .tea-card h3')?.textContent||'',levels:Object.fromEntries([...document.querySelectorAll('#tasteGrid .taste-item')].map(i=>[i.querySelector('.taste-label span').textContent,i.querySelector('.taste-value').textContent]))})`);
+    };
+    for (const [input, label, level, extra] of [
+      ['想要回甘強', '回甘', '很高', r => !r.top.includes('四季春')],
+      ['回甘強一點', '回甘', '偏高'],
+      ['香氣強', '香氣', '很高'],
+      ['苦一點', '苦度', '偏高'],
+      ['澀一點', '澀度', '偏高'],
+      ['少苦一點', '苦度', '偏低'],
+    ]) {
+      const r = await taste(input);
+      ok(`尋茶「${input}」判成${label}${level}`, r.shown && r.levels[label] === level && (!extra || extra(r)), `${label}=${r.levels[label] ?? '無結果'}，Top 1=${r.top}`);
+    }
+
     // 尋茶結果卡不應出現產區提示（原有 10 款都屬南投主要產區的茶系）。
     await finder(base, '我不喜歡苦跟澀，希望香氣明顯，而且喝完有回甘');
     ok('原有茶款卡片沒有產區提示', (await b.evaluate(`document.querySelectorAll('#resultsGrid .region-notice').length`)) === 0);
