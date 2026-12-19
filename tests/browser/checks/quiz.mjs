@@ -33,7 +33,7 @@ export async function run({ base, original, root: dir, out }) {
     await ev(`document.querySelector('nav [data-route=quiz]').click()`);
     ok('導覽列進入並標示為目前頁', await ev(`document.querySelector('nav [data-route=quiz]').getAttribute('aria-current')`) === 'page');
     const intro = await panelText();
-    ok('開始畫面是 V2 標題與開場文案', intro.includes('你的命定茶是哪一杯？') && intro.includes('不用懂茶，也不用會泡茶！'));
+    ok('開始畫面是 V2 標題，頁面說明是 V2 開場文案（只出現一次）', intro.includes('你的命定茶是哪一杯？') && (await ev(`document.querySelector('#view-quiz .page-desc').textContent`)) === '不用懂茶，也不用會泡茶！跟著你的日常喜好和直覺，找到與你最合拍的那杯茶。' && !intro.includes('不用懂茶'));
 
     // answering, back and keep other answers.
     await ev(`document.getElementById('quizStart').click()`);

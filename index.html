@@ -383,7 +383,7 @@
   </section>
   <section class="view page" id="view-quiz" aria-labelledby="quizTitle">
     <div class="shell">
-      <div class="page-top"><div><p class="eyebrow">Tea Friends Quiz</p><h2 id="quizTitle">以茶會友</h2><p class="page-desc">回答 6 個和朋友喝茶有關的小問題，找出適合你的台灣特色茶系，再看看南投哪裡喝得到。</p></div><button class="back-btn" data-route="home">← 返回首頁</button></div>
+      <div class="page-top"><div><p class="eyebrow">Tea Friends Quiz</p><h2 id="quizTitle">以茶會友</h2><p class="page-desc">不用懂茶，也不用會泡茶！跟著你的日常喜好和直覺，找到與你最合拍的那杯茶。</p></div><button class="back-btn" data-route="home">← 返回首頁</button></div>
       <div class="quiz-panel" id="quizPanel"></div>
     </div>
   </section>
@@ -598,7 +598,7 @@ function renderQuiz(){
   return renderQuizResult();
 }
 function renderQuizIntro(){
-  quizPanel.innerHTML=`<div class="quiz-card"><h3 tabindex="-1" data-quiz-focus>你的命定茶是哪一杯？</h3><p>不用懂茶，也不用會泡茶！跟著你的日常喜好和直覺，找到與你最合拍的那杯茶。</p><p>一共 6 題，每題選一個最接近的答案，約一分鐘。不需要登入，也不會儲存你的答案。</p><p class="quiz-note">結果是依你的回答整理的喝茶偏好，不代表個性或人際關係。</p><div class="quiz-actions"><button class="btn-dark" type="button" id="quizStart">開始測驗</button></div></div>`;
+  quizPanel.innerHTML=`<div class="quiz-card"><h3 tabindex="-1" data-quiz-focus>你的命定茶是哪一杯？</h3><p>一共 6 題，每題選一個最接近的答案，約一分鐘。不需要登入，也不會儲存你的答案。</p><p class="quiz-note">結果是依你的回答整理的喝茶偏好，不代表個性或人際關係。</p><div class="quiz-actions"><button class="btn-dark" type="button" id="quizStart">開始測驗</button></div></div>`;
   document.getElementById('quizStart').addEventListener('click',()=>quizGo(0));
 }
 function renderQuizQuestion(i){
