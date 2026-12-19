@@ -204,26 +204,22 @@
     .quiz-bar{height:6px;margin-bottom:24px;border-radius:999px;background:rgba(46,58,52,.08);overflow:hidden}
     .quiz-bar span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--amber))}
     .quiz-options{display:grid;gap:12px;margin:20px 0}
-    .quiz-option{min-height:52px;padding:14px 20px;border:1px solid rgba(46,58,52,.16);border-radius:16px;background:#fff;color:var(--forest);font-size:1rem;font-weight:600;text-align:left;transition:border-color .2s,background .2s}
+    .quiz-option{display:grid;gap:4px;min-height:52px;padding:14px 20px;border:1px solid rgba(46,58,52,.16);border-radius:16px;background:#fff;color:var(--forest);font-size:1rem;font-weight:600;text-align:left;transition:border-color .2s,background .2s}
+    .quiz-option span{color:var(--muted);font-size:.88rem;font-weight:500}
     .quiz-option:hover{border-color:var(--gold);background:rgba(197,160,89,.08)}
     .quiz-option[aria-pressed="true"]{border-color:var(--forest);background:rgba(46,58,52,.06)}
-    .quiz-option:focus-visible,.quiz-choice input:focus-visible+span,.quiz-readings a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+    .quiz-option:focus-visible,.quiz-readings a:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
     .quiz-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
     .quiz-note{color:var(--muted);font-size:.85rem}
-    .quiz-tags,.quiz-flavors{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
-    .quiz-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(46,58,52,.06);color:var(--forest);font-size:.86rem;font-weight:600}
-    .quiz-tag span{color:var(--muted);font-size:.72rem;font-weight:500}
-    .quiz-tag.explicit{background:rgba(197,160,89,.16)}
-    .quiz-fields{display:grid;gap:16px;margin-top:20px}
-    .quiz-field{margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
-    .quiz-field legend{padding:0 6px;color:var(--forest);font-weight:700}
-    .quiz-choice{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:4px 14px 4px 0;cursor:pointer}
-    .quiz-choice input{accent-color:var(--forest)}
+    .quiz-flavors{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none}
     .quiz-result .eyebrow{margin-bottom:6px}
-    .quiz-result h3{font-size:clamp(1.7rem,3.4vw,2.3rem)}
+    .quiz-result h3{font-size:clamp(1.7rem,3.4vw,2.3rem);margin-bottom:2px}
+    .quiz-result .quiz-system-name{margin:0 0 18px;color:var(--muted);font-size:.9rem}
+    .quiz-result .quiz-card-title{margin:0;color:var(--amber);font-family:"Noto Serif TC",serif;font-size:1.3rem;font-weight:700}
+    .quiz-result .quiz-slogan{margin:8px 0 0;color:var(--forest);font-weight:700}
+    .quiz-tips p{margin:0}
     .quiz-flavors li{padding:6px 14px;border:1px solid rgba(197,160,89,.3);border-radius:999px;background:rgba(197,160,89,.1);color:#7b6339;font-size:.88rem;font-weight:600}
     .quiz-intro{font-family:"Noto Serif TC",serif;font-size:1.12rem}
-    .quiz-reasons{margin:0;padding-left:1.2em;color:#3f4842;line-height:1.9}
     .quiz-teas{display:grid;gap:10px;margin:0;padding:0;list-style:none}
     .quiz-teas li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
     .quiz-teas li div{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
@@ -597,13 +593,12 @@ function quizGo(step){quizStep=step;renderQuiz();const heading=quizPanel.querySe
 function renderQuiz(){
   if(quizStep==='intro')return renderQuizIntro();
   if(typeof quizStep==='number')return renderQuizQuestion(quizStep);
-  if(quizStep==='confirm')return renderQuizConfirm();
   if(quizStep==='tie')return renderQuizTie();
   if(quizStep==='invalid')return renderQuizInvalid();
   return renderQuizResult();
 }
 function renderQuizIntro(){
-  quizPanel.innerHTML=`<div class="quiz-card"><h3 tabindex="-1" data-quiz-focus>先聊聊你喜歡怎麼喝茶</h3><p>一共 6 題，每題選一個最接近的答案，約一分鐘。不需要登入，也不會儲存你的答案。</p><p class="quiz-note">結果是依你的回答整理的喝茶偏好，不代表個性或人際關係。</p><div class="quiz-actions"><button class="btn-dark" type="button" id="quizStart">開始測驗</button></div></div>`;
+  quizPanel.innerHTML=`<div class="quiz-card"><h3 tabindex="-1" data-quiz-focus>你的命定茶是哪一杯？</h3><p>不用懂茶，也不用會泡茶！跟著你的日常喜好和直覺，找到與你最合拍的那杯茶。</p><p>一共 6 題，每題選一個最接近的答案，約一分鐘。不需要登入，也不會儲存你的答案。</p><p class="quiz-note">結果是依你的回答整理的喝茶偏好，不代表個性或人際關係。</p><div class="quiz-actions"><button class="btn-dark" type="button" id="quizStart">開始測驗</button></div></div>`;
   document.getElementById('quizStart').addEventListener('click',()=>quizGo(0));
 }
 function renderQuizQuestion(i){
@@ -612,44 +607,25 @@ function renderQuizQuestion(i){
     <p class="quiz-progress" aria-live="polite">第 ${i+1} / ${TeaQuiz.QUESTIONS.length} 題</p>
     <div class="quiz-bar" aria-hidden="true"><span style="width:${(i+1)/TeaQuiz.QUESTIONS.length*100}%"></span></div>
     <h3 tabindex="-1" data-quiz-focus>${esc(q.text)}</h3>
-    <div class="quiz-options" role="group" aria-label="${esc(q.text)}">${q.options.map((o,n)=>`<button type="button" class="quiz-option" data-option="${n}" aria-pressed="${chosen===n}">${esc(o.label)}</button>`).join('')}</div>
+    <div class="quiz-options" role="group" aria-label="${esc(q.text)}">${q.options.map((o,n)=>`<button type="button" class="quiz-option" data-option="${n}" aria-pressed="${chosen===n}"><strong>${esc(o.title)}</strong><span>${esc(o.desc)}</span></button>`).join('')}</div>
     <div class="quiz-actions"><button type="button" class="back-btn" id="quizBack">${i===0?'← 回到說明':'← 上一題'}</button></div>
   </div>`;
   quizPanel.querySelectorAll('[data-option]').forEach(button=>button.addEventListener('click',()=>{
     quizState.answers[i]=Number(button.dataset.option);quizState.tieChoice=null;
-    quizGo(i+1<TeaQuiz.QUESTIONS.length?i+1:'confirm');
+    if(i+1<TeaQuiz.QUESTIONS.length)quizGo(i+1);else{quizShared=false;quizGo('result')}
   }));
   document.getElementById('quizBack').addEventListener('click',()=>quizGo(i===0?'intro':i-1));
 }
-function quizTagChips(tags){
-  return tags.length?`<ul class="quiz-tags">${tags.map(t=>`<li class="quiz-tag ${t.source}">${esc(t.label)}<span>${t.source==='explicit'?'已修正':'推測'}</span></li>`).join('')}</ul>`:'<p class="quiz-note">目前沒有明顯的口味線索。</p>';
-}
-function renderQuizConfirm(){
-  const c=TeaQuiz.CORRECTIONS,field=(key,def)=>`<fieldset class="quiz-field"><legend>${esc(def.text)}</legend>${def.options.map((o,n)=>{const label=typeof o==='string'?o:o.label;return `<label class="quiz-choice"><input type="radio" name="quiz-${key}" value="${n}" ${quizState.corrections[key]===n?'checked':''}><span>${esc(label)}</span></label>`}).join('')}</fieldset>`;
-  quizPanel.innerHTML=`<div class="quiz-card">
-    <h3 tabindex="-1" data-quiz-focus>確認一下你的口味</h3>
-    <p>以下是<strong>依你的回答推測</strong>的口味。如果不準，可以直接修正；你明確選的項目會優先於推測。</p>
-    <div id="quizTagArea">${quizTagChips(TeaQuiz.tags(quizState))}</div>
-    <div class="quiz-fields">${field('bitter',c.bitter)}${field('astringent',c.astringent)}${field('aroma',c.aroma)}${field('body',c.body)}</div>
-    <div class="quiz-actions"><button type="button" class="back-btn" id="quizBack">← 上一題</button><button type="button" class="btn-dark" id="quizSubmit">看我的茶系卡</button></div>
-  </div>`;
-  quizPanel.querySelectorAll('input[type=radio]').forEach(input=>input.addEventListener('change',()=>{
-    quizState.corrections[input.name.slice(5)]=Number(input.value);quizState.tieChoice=null;
-    document.getElementById('quizTagArea').innerHTML=quizTagChips(TeaQuiz.tags(quizState));
-  }));
-  document.getElementById('quizBack').addEventListener('click',()=>quizGo(TeaQuiz.QUESTIONS.length-1));
-  document.getElementById('quizSubmit').addEventListener('click',()=>{quizShared=false;quizGo(TeaQuiz.score(quizState).system?'result':'tie')});
-}
 function renderQuizTie(){
-  const {top}=TeaQuiz.score({...quizState,tieChoice:null});
+  const {choices}=TeaQuiz.score({...quizState,tieChoice:null});
   quizPanel.innerHTML=`<div class="quiz-card">
     <h3 tabindex="-1" data-quiz-focus>再選一個你比較喜歡的</h3>
-    <p>有幾個茶系和你的回答一樣接近，選一個你比較喜歡的香氣：</p>
-    <div class="quiz-options">${top.map(id=>`<button type="button" class="quiz-option" data-tie="${esc(id)}">${esc(TeaQuiz.TIE_LABELS[id])}</button>`).join('')}</div>
-    <div class="quiz-actions"><button type="button" class="back-btn" id="quizBack">← 回到確認口味</button></div>
+    <p>有幾款茶和你的回答一樣接近，選一個你比較喜歡的風味：</p>
+    <div class="quiz-options">${choices.map(id=>`<button type="button" class="quiz-option" data-tie="${esc(id)}">${esc(TeaQuiz.CARDS[id].keywords.join('、'))}</button>`).join('')}</div>
+    <div class="quiz-actions"><button type="button" class="back-btn" id="quizBack">← 上一題</button></div>
   </div>`;
   quizPanel.querySelectorAll('[data-tie]').forEach(button=>button.addEventListener('click',()=>{quizState.tieChoice=button.dataset.tie;quizGo('result')}));
-  document.getElementById('quizBack').addEventListener('click',()=>quizGo('confirm'));
+  document.getElementById('quizBack').addEventListener('click',()=>quizGo(TeaQuiz.QUESTIONS.length-1));
 }
 function renderQuizInvalid(){
   quizPanel.innerHTML=`<div class="quiz-card"><h3 tabindex="-1" data-quiz-focus>這個分享連結無法辨識</h3><p>連結可能複製不完整，或是測驗題目已經更新。你可以自己做一次測驗。</p><div class="quiz-actions"><button class="btn-dark" type="button" id="quizStart">開始測驗</button></div></div>`;
@@ -670,8 +646,7 @@ async function renderQuizResult(){
     return;
   }
   if(quizStep!=='result'||TeaQuiz.encode(quizState)!==code)return;
-  const tags=TeaQuiz.tags(quizState),avoidBitter=tags.some(t=>t.label==='怕苦'),avoidAstringent=tags.some(t=>t.label==='怕澀');
-  const intro=TeaQuiz.INTROS[system.id]+TeaQuiz.followup(quizState);
+  const card=TeaQuiz.CARDS[system.id],tips=TeaQuiz.tips(quizState),{bitter:avoidBitter,astringent:avoidAstringent}=TeaQuiz.avoids(quizState);
   const nantouTeas=teas.filter(tea=>tea.system===system.id);
   const teaList=nantouTeas.length?`<ul class="quiz-teas">${nantouTeas.map(tea=>{
       const badges=[avoidBitter&&tea.bitterness<=1?'較不苦':'',avoidAstringent&&tea.astringency<=1?'較不澀':''].filter(Boolean);
@@ -679,14 +654,16 @@ async function renderQuizResult(){
     }).join('')}</ul>${avoidBitter||avoidAstringent?'<p class="quiz-note">「較不苦」「較不澀」依網站的示範風味分數標示，實際仍受製程、產季與沖泡方式影響。</p>':''}`
     :`<p>南投目前沒有收錄這個茶系的茶款。想在南投找風味相近的茶，可以描述你的口味給「開始尋茶」。</p><button type="button" class="btn-ghost" data-route-go="finder">去開始尋茶</button>`;
   const readings=system.readings.length?`<ul class="quiz-readings">${system.readings.map(r=>`<li><a href="#wiki/${encodeURIComponent(r.id)}">${esc(r.title)}</a></li>`).join('')}</ul>`:'<p class="quiz-note">這個茶系的延伸閱讀還在整理中。</p>';
-  const reasons=TeaQuiz.explain(quizState,system.id);
   quizPanel.innerHTML=`<article class="quiz-card quiz-result" aria-labelledby="quizResultName">
-    <p class="eyebrow">${quizShared?'朋友分享的茶系卡':'你的茶系卡'}</p>
-    <h3 id="quizResultName" tabindex="-1" data-quiz-focus>${esc(system.name)}</h3>
-    <ul class="quiz-flavors">${system.flavors.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
-    <p class="quiz-intro">${esc(intro)}</p>
+    <p class="eyebrow">你的茶系卡</p>
+    <h3 id="quizResultName" tabindex="-1" data-quiz-focus>你的命定茶是：${esc(card.short)}</h3>
+    <p class="quiz-system-name">${esc(system.name)}</p>
+    <p class="quiz-card-title">${esc(card.title)}</p>
+    <ul class="quiz-flavors">${card.keywords.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+    <p class="quiz-slogan">${esc(card.slogan)}</p>
+    <p class="quiz-intro">${esc(card.intro)}</p>
+    <section class="quiz-tips"><h4>專屬品茶建議</h4><p>${esc(tips.taste)}</p><h4>日常飲用建議</h4><p>${esc(tips.daily)}</p><h4>下次，以茶會友</h4><p>${esc(tips.next)}</p></section>
     ${system.regionNotice?`<p class="region-notice">${esc(system.regionNotice)}</p>`:''}
-    <section><h4>${quizShared?'這張卡怎麼來的':'為什麼是這個茶系'}</h4><ul class="quiz-reasons">${reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>${quizTagChips(tags)}</section>
     <section><h4>南投哪裡喝得到</h4>${teaList}</section>
     <section><h4>延伸閱讀</h4>${readings}</section>
     <p class="quiz-note">茶系卡依回答整理喝茶偏好，不代表個性或人際關係；風味也會因製程、產季與沖泡方式而不同。</p>
@@ -700,13 +677,13 @@ async function renderQuizResult(){
   quizPanel.querySelectorAll('[data-route-go]').forEach(button=>button.addEventListener('click',()=>route(button.dataset.routeGo)));
   if(quizShared){document.getElementById('quizMine').addEventListener('click',()=>{resetQuiz();history.replaceState({route:'quiz'},'','#quiz');quizGo(0)});return}
   document.getElementById('quizAgain').addEventListener('click',()=>{resetQuiz();history.replaceState({route:'quiz'},'','#quiz');quizGo('intro')});
-  document.getElementById('quizCopy').addEventListener('click',()=>copyQuizLink(location.href));
-  document.getElementById('quizImage').addEventListener('click',()=>downloadQuizImage(system,intro));
+  document.getElementById('quizCopy').addEventListener('click',()=>copyQuizLink(TeaQuiz.shareText(system.id)+'\n'+location.href));
+  document.getElementById('quizImage').addEventListener('click',()=>downloadQuizImage(system,card));
 }
-async function copyQuizLink(url){
+async function copyQuizLink(text){
   const status=document.getElementById('quizShareStatus');
-  try{await navigator.clipboard.writeText(url);status.textContent='已複製分享連結。連結只包含答案代碼，不包含其他個人資料。'}
-  catch{status.innerHTML=`無法自動複製，請手動複製這個連結：<input class="quiz-link" type="text" readonly value="${esc(url)}" aria-label="分享連結">`;const input=status.querySelector('input');input.focus();input.select()}
+  try{await navigator.clipboard.writeText(text);status.textContent='已複製分享文字與連結。連結只包含答案代碼，不包含其他個人資料。'}
+  catch{status.innerHTML=`無法自動複製，請手動複製下面的文字：<textarea class="quiz-link" rows="4" readonly aria-label="分享文字與連結">${esc(text)}</textarea>`;const input=status.querySelector('textarea');input.focus();input.select()}
 }
 // 茶系卡圖片：瀏覽器端 Canvas 繪製 1080×1350 PNG，不上傳。
 function wrapCanvasText(ctx,text,maxWidth){
@@ -715,7 +692,7 @@ function wrapCanvasText(ctx,text,maxWidth){
   if(line)lines.push(line);
   return lines;
 }
-async function downloadQuizImage(system,intro){
+async function downloadQuizImage(system,card){
   const status=document.getElementById('quizShareStatus');
   try{await document.fonts.ready}catch{}
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
@@ -725,20 +702,23 @@ async function downloadQuizImage(system,intro){
   ctx.beginPath();ctx.roundRect(70,70,940,1210,48);ctx.fill();ctx.stroke();
   ctx.fillStyle='#c5a059';ctx.fillRect(70,70,940,14);
   ctx.textBaseline='top';
-  ctx.fillStyle='#9e5a27';ctx.font=`700 34px ${sans}`;ctx.fillText('以茶會友・我的茶系卡',140,170);
-  ctx.fillStyle='#2e3a34';ctx.font=`700 84px ${serif}`;
-  let y=240;for(const line of wrapCanvasText(ctx,system.name,800)){ctx.fillText(line,140,y);y+=106}
-  ctx.font=`600 36px ${sans}`;let x=140;y+=24;
-  for(const flavor of system.flavors){const w=ctx.measureText(flavor).width+56;ctx.fillStyle='rgba(197,160,89,.16)';ctx.beginPath();ctx.roundRect(x,y,w,64,32);ctx.fill();ctx.fillStyle='#7b6339';ctx.fillText(flavor,x+28,y+13);x+=w+20}
-  y+=120;ctx.fillStyle='#3f4842';ctx.font=`500 44px ${serif}`;
-  for(const line of wrapCanvasText(ctx,intro,800)){ctx.fillText(line,140,y);y+=72}
+  ctx.fillStyle='#9e5a27';ctx.font=`700 34px ${sans}`;ctx.fillText('以茶會友・你的命定茶是',140,170);
+  ctx.fillStyle='#2e3a34';ctx.font=`700 96px ${serif}`;
+  let y=230;for(const line of wrapCanvasText(ctx,card.short,800)){ctx.fillText(line,140,y);y+=116}
+  ctx.fillStyle='#68716c';ctx.font=`500 32px ${sans}`;ctx.fillText(system.name,140,y);y+=72;
+  ctx.fillStyle='#9e5a27';ctx.font=`700 52px ${serif}`;
+  for(const line of wrapCanvasText(ctx,card.title,800)){ctx.fillText(line,140,y);y+=70}
+  ctx.font=`600 36px ${sans}`;let x=140;y+=20;
+  for(const flavor of card.keywords){const w=ctx.measureText(flavor).width+56;ctx.fillStyle='rgba(197,160,89,.16)';ctx.beginPath();ctx.roundRect(x,y,w,64,32);ctx.fill();ctx.fillStyle='#7b6339';ctx.fillText(flavor,x+28,y+13);x+=w+20}
+  y+=120;ctx.fillStyle='#3f4842';ctx.font=`700 46px ${serif}`;
+  for(const line of wrapCanvasText(ctx,card.slogan,800)){ctx.fillText(line,140,y);y+=72}
   if(system.regionNotice){y+=24;ctx.fillStyle='#9e5a27';ctx.font=`500 32px ${sans}`;for(const line of wrapCanvasText(ctx,system.regionNotice,800)){ctx.fillText(line,140,y);y+=48}}
   ctx.fillStyle='#68716c';ctx.font=`500 28px ${sans}`;
   for(const [i,line] of wrapCanvasText(ctx,'依回答整理的喝茶偏好，不代表個性或人際關係。',800).entries())ctx.fillText(line,140,1100+i*42);
   ctx.fillStyle='#2e3a34';ctx.font=`700 34px ${serif}`;ctx.fillText('南投尋茶・以茶會友',140,1190);
   canvas.toBlob(blob=>{
     if(!blob){status.textContent='圖片產生失敗，請再試一次。';return}
-    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=`以茶會友-${system.name}.png`;
+    const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=`以茶會友-${card.short}.png`;
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
     status.textContent='已下載茶系卡圖片。';
   },'image/png');

@@ -19,9 +19,12 @@ export async function run({ base }) {
     await b.evaluate(`document.getElementById('quizStart').click()`);
     await b.evaluate(`document.querySelector('[data-option="2"]').click()`); await b.evaluate(`document.querySelector('[data-option="0"]').click()`);
     await check('以茶會友作答');
-    for (const n of [3, 1, 0, 0]) await b.evaluate(`document.querySelector('[data-option="${n}"]').click()`);
-    await check('以茶會友確認口味');
-    await b.evaluate(`document.getElementById('quizSubmit').click()`);
+    // 改成同分組合（Q1D、Q3G、Q4A）：答完先出現同分畫面，再選一個看茶系卡。
+    await b.evaluate(`document.getElementById('quizBack').click()`); await b.evaluate(`document.getElementById('quizBack').click()`);
+    for (const n of [3, 4, 6, 0, 0, 0]) await b.evaluate(`document.querySelector('[data-option="${n}"]').click()`);
+    await until(() => b.evaluate(`!!document.querySelector('[data-tie]')`), 'tie');
+    await check('以茶會友同分');
+    await b.evaluate(`document.querySelector('[data-tie]').click()`);
     await until(() => b.evaluate(`!!document.getElementById('quizResultName')`), 'card');
     await check('茶系卡');
     ok('沒有 JS 例外', b.errors.length === 0, b.errors.join(' | '));

@@ -11,122 +11,111 @@ vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root, 'assets/js/quiz-core.js'), 'utf8'), context);
 const Q = context.TeaQuiz;
 const plain = value => JSON.parse(JSON.stringify(value));
-const make = (answers, corrections = {}, tieChoice = null) => ({ answers, corrections: { bitter: 0, astringent: 0, aroma: 0, body: 0, ...corrections }, tieChoice });
+// Answers by option letter, e.g. make('CADCCB') = Q1C Q2A Q3D Q4C Q5C Q6B.
+const make = (letters, tieChoice = null) => ({ answers: [...letters].map(l => l.charCodeAt(0) - 65), tieChoice });
 
-// Every complete answer combination (no corrections).
-function* allAnswers(i = 0, prefix = []) {
-  if (i === Q.QUESTIONS.length) { yield prefix; return; }
-  for (let o = 0; o < Q.QUESTIONS[i].options.length; o++) yield* allAnswers(i + 1, [...prefix, o]);
+// Every combination of the three scored questions (Q1, Q3, Q4); other answers fixed to A.
+function* scoredCombos() {
+  const [q1, q3, q4] = [0, 2, 3].map(i => Q.QUESTIONS[i].options.length);
+  for (let a = 0; a < q1; a++) for (let c = 0; c < q3; c++) for (let d = 0; d < q4; d++) yield [a, 0, c, d, 0, 0];
 }
 
-test('every option and correction only awards points to valid tea systems', () => {
-  for (const q of Q.QUESTIONS) for (const o of q.options) for (const id of Object.keys(o.points)) assert.ok(Q.SYSTEMS.includes(id), `${q.id}: ${id}`);
-  for (const o of Q.CORRECTIONS.aroma.options.slice(1)) assert.ok(o.system === null || Q.SYSTEMS.includes(o.system));
-  for (const o of Q.CORRECTIONS.body.options.slice(1)) for (const id of Object.keys(o.points)) assert.ok(Q.SYSTEMS.includes(id));
+test('six questions; every option has a title and a description, and only awards points to valid systems', () => {
   assert.equal(Q.QUESTIONS.length, 6);
-  for (const id of Q.SYSTEMS) assert.ok(Q.INTROS[id] && Q.TIE_LABELS[id], id);
+  for (const q of Q.QUESTIONS) for (const o of q.options) {
+    assert.ok(o.title && o.desc, `${q.id}: ${o.title}`);
+    for (const id of Object.keys(o.points)) assert.ok(Q.SYSTEMS.includes(id), `${q.id}: ${id}`);
+  }
+  for (const i of [1, 4, 5]) for (const o of Q.QUESTIONS[i].options) assert.deepEqual(plain(o.points), {}, `Q${i + 1} must not score`);
+  for (const id of Q.SYSTEMS) {
+    const card = Q.CARDS[id];
+    assert.ok(card.short && card.title && card.slogan && card.intro, id);
+    assert.equal(card.keywords.length, 3, id);
+  }
+});
+
+test('weights: Q1 and Q4 give 1.5, Q3 gives 3.5', () => {
+  for (const i of [0, 3]) for (const o of Q.QUESTIONS[i].options) for (const p of Object.values(o.points)) assert.equal(p, 1.5);
+  for (const o of Q.QUESTIONS[2].options) for (const p of Object.values(o.points)) assert.equal(p, 3.5);
 });
 
 test('same input always gives the same result', () => {
-  const s = make([2, 0, 5, 2, 1, 2]);
-  assert.deepEqual(plain(Q.score(s)), plain(Q.score(make([2, 0, 5, 2, 1, 2]))));
-  assert.equal(Q.score(s).system, 'roasted-oolong');
+  assert.deepEqual(plain(Q.score(make('BADBCB'))), plain(Q.score(make('BADBCB'))));
 });
 
-test('aroma correction replaces Q3 points with a higher weight', () => {
-  const base = make([1, 3, 1, 1, 0, 1]); // 清雅花香 → 包種
-  assert.equal(Q.score(base).system, 'pouchong');
-  const corrected = make([1, 3, 1, 1, 0, 1], { aroma: 6 }); // 改選焙香
-  const r = Q.score(corrected);
-  assert.equal(r.system, 'roasted-oolong');
-  assert.equal(r.totals.pouchong, Q.score(base).totals.pouchong - 3, 'Q3 的加分要被移除');
-  assert.ok(!Q.contributions(corrected).some(c => c.reason.includes('像清雅的花香')));
-});
-
-test('"都可以" removes Q3 points without adding any', () => {
-  const r = Q.score(make([1, 3, 1, 1, 0, 1], { aroma: 7 }));
-  assert.equal(r.totals.pouchong, Q.score(make([1, 3, 1, 1, 0, 1])).totals.pouchong - 3);
-});
-
-test('body correction replaces Q1 points', () => {
-  const s = make([2, 3, 6, 1, 0, 1], { body: 1 }); // Q1 厚實 → 改成清爽
-  assert.ok(!Q.contributions(s).some(c => c.reason.includes('慢慢喝出厚度')));
-  assert.ok(Q.contributions(s).some(c => c.reason.includes('確認時選了「清爽」')));
-  assert.equal(Q.tags(s).find(t => t.key === 'body').source, 'explicit');
-});
-
-test('bitterness and astringency corrections never change the result', () => {
-  for (const answers of [[0, 0, 0, 0, 0, 0], [2, 1, 5, 2, 1, 3], [1, 2, 3, 1, 2, 2]]) {
-    const base = plain(Q.score(make(answers)).totals);
-    for (const bitter of [1, 2]) for (const astringent of [1, 2]) assert.deepEqual(plain(Q.score(make(answers, { bitter, astringent })).totals), base);
+test('Q2, Q5 and Q6 never change the result', () => {
+  for (const base of scoredCombos()) {
+    const expected = plain(Q.score({ answers: base, tieChoice: null }));
+    for (const [i, n] of [[1, 5], [4, 3], [5, 4]]) for (let o = 0; o < n; o++) {
+      const answers = [...base]; answers[i] = o;
+      assert.deepEqual(plain(Q.score({ answers, tieChoice: null })), expected);
+    }
   }
 });
 
-test('tags: explicit corrections override inferred values, no field is filled with a default', () => {
-  const inferred = Q.tags(make([0, 0, 1, 0, 0, 0]));
-  assert.deepEqual(plain(inferred.map(t => [t.key, t.source])), [['body', 'inferred'], ['aroma', 'inferred'], ['bitter', 'inferred']]);
-  const corrected = Q.tags(make([0, 0, 1, 0, 0, 0], { bitter: 2, aroma: 6 }));
-  assert.equal(corrected.find(t => t.key === 'bitter').label, '不怕苦');
-  assert.equal(corrected.find(t => t.key === 'aroma').label, '喜歡焙香');
-  assert.ok(!Q.tags(make([1, 3, 6, 1, 0, 0])).some(t => t.key === 'astringent' || t.key === 'bitter'));
+test('the Q3 aroma wins whenever one is chosen', () => {
+  assert.equal(Q.score(make('CADCAA')).system, 'oriental-beauty'); // Q1、Q4 都選「濃」，Q3 選蜂蜜
+  for (const answers of scoredCombos()) {
+    const aroma = Object.keys(Q.QUESTIONS[2].options[answers[2]].points)[0];
+    if (aroma) assert.equal(Q.score({ answers, tieChoice: null }).system, aroma, answers.join(''));
+  }
 });
 
-test('ties return the tied systems; a tie choice among them resolves the result', () => {
-  const tiedAnswers = [...allAnswers()].find(a => Q.score(make(a)).tied);
-  assert.ok(tiedAnswers, '至少要有一組同分');
-  const r = Q.score(make(tiedAnswers));
-  assert.equal(r.system, null);
-  assert.ok(r.top.length >= 2);
-  assert.equal(Q.score(make(tiedAnswers, {}, r.top[1])).system, r.top[1]);
-  const outsider = Q.SYSTEMS.find(id => !r.top.includes(id));
-  assert.equal(Q.score(make(tiedAnswers, {}, outsider)).system, null);
+test('ties: Q4 narrows the choices; the user picks among what remains', () => {
+  const tie = make('DAGAAA');
+  assert.deepEqual(plain(Q.score(tie).choices), ['green', 'pouchong']);
+  assert.equal(Q.score(tie).system, null);
+  assert.equal(Q.score({ ...tie, tieChoice: 'pouchong' }).system, 'pouchong');
+  assert.equal(Q.score({ ...tie, tieChoice: 'black' }).system, null, 'a choice outside the candidates is ignored');
+
+  const four = Q.score(make('AAGCAA'));
+  assert.deepEqual(plain(four.top), ['green', 'light-oolong', 'roasted-oolong', 'black']);
+  assert.deepEqual(plain(four.choices), ['roasted-oolong', 'black']);
 });
 
-test('encode/decode round-trips, including corrections and tie choice', () => {
-  const tiedAnswers = [...allAnswers()].find(a => Q.score(make(a)).tied);
-  const top = Q.score(make(tiedAnswers)).top;
-  for (const s of [make([2, 0, 5, 2, 1, 2]), make([1, 2, 3, 0, 2, 1], { bitter: 1, astringent: 2, aroma: 4, body: 2 }), make(tiedAnswers, {}, top[0])]) {
+test('all six systems appear across every scored combination; exactly 8 need a user choice', () => {
+  const seen = new Set();
+  let choices = 0;
+  for (const answers of scoredCombos()) {
+    const result = Q.score({ answers, tieChoice: null });
+    if (result.system) seen.add(result.system);
+    else { choices++; assert.equal(Q.QUESTIONS[2].options[answers[2]].title, '我的鼻子很隨和'); }
+  }
+  assert.deepEqual([...seen].sort(), [...Q.SYSTEMS].sort());
+  assert.equal(choices, 8);
+});
+
+test('tips and avoids follow Q2, Q5 and Q6', () => {
+  const s = make('BADBCB');
+  const t = Q.tips(s);
+  assert.equal(t.taste, Q.QUESTIONS[1].options[0].tip);
+  assert.equal(t.next, Q.QUESTIONS[4].options[2].tip);
+  assert.equal(t.daily, Q.QUESTIONS[5].options[1].tip);
+  assert.deepEqual(plain(Q.avoids(s)), { bitter: true, astringent: false });
+  assert.deepEqual(plain(Q.avoids(make('BBDBCB'))), { bitter: false, astringent: true });
+  assert.deepEqual(plain(Q.avoids(make('BEDBCB'))), { bitter: false, astringent: false });
+});
+
+test('share text has the short name, card title, slogan and closing line', () => {
+  assert.equal(Q.shareText('oriental-beauty'), '我的命定茶：東方美人｜自帶蜜香的甜心派\n幸福不必加糖，香氣就能讓人心動。\n下次一起，以茶會友！');
+});
+
+test('encode/decode round-trips, including the tie choice', () => {
+  for (const s of [make('BADBCB'), make('DAGAAA', 'pouchong'), make('AAGCAA', 'black')]) {
     const code = Q.encode(s);
-    assert.match(code, /^\d{12}$/);
-    const decoded = Q.decode(code);
-    assert.equal(decoded.ok, true, code);
-    assert.deepEqual(plain(decoded.state), plain(s));
-    assert.equal(Q.score(decoded.state).system, Q.score(s).system);
+    assert.match(code, /^2\d{7}$/);
+    const back = Q.decode(code);
+    assert.ok(back.ok, code);
+    assert.deepEqual(plain(back.state), plain(s));
   }
-  assert.throws(() => Q.encode(make([0, 0, null, 0, 0, 0])));
+  assert.throws(() => Q.encode(Q.emptyState()));
 });
 
-test('invalid codes are rejected', () => {
-  const tiedAnswers = [...allAnswers()].find(a => Q.score(make(a)).tied);
-  const top = Q.score(make(tiedAnswers)).top;
-  const outsider = Q.SYSTEMS.indexOf(Q.SYSTEMS.find(id => !top.includes(id))) + 1;
-  const tiedBase = '1' + tiedAnswers.join('') + '0000';
-  const notTied = '1' + [2, 0, 5, 2, 1, 2].join('') + '0000';
-  for (const code of ['xyz', '', '12052120000', '1205212000000', '220521200000', '130521200000', '120591200000', '120521230000', '120521209000', '120521200030', notTied + '1', tiedBase + '0', tiedBase + outsider, tiedBase + '7']) {
+test('invalid codes are rejected, including version 1 codes', () => {
+  for (const code of ['xyz', '', '2003', '200300000', '27000000', '20000000'.replace(/.$/, '9'), '100000000000', '10221010000' + '0'])
     assert.equal(Q.decode(code).ok, false, code);
-  }
-});
-
-test('explain lists at most 3 reasons, all of which add points to the result', () => {
-  for (const answers of [[2, 0, 5, 2, 1, 2], [1, 2, 1, 1, 0, 1], [0, 3, 0, 0, 2, 0]]) {
-    const s = make(answers);
-    const system = Q.score(s).system || Q.score(s).top[0];
-    const reasons = Q.explain(s, system);
-    assert.ok(reasons.length >= 1 && reasons.length <= 3);
-    const valid = new Set(Q.contributions(s).filter(c => c.id === system).map(c => c.reason));
-    for (const reason of reasons) assert.ok(valid.has(reason), reason);
-  }
-});
-
-test('all six systems appear across every answer combination; tie rate stays low', () => {
-  const counts = Object.fromEntries(Q.SYSTEMS.map(id => [id, 0]));
-  let total = 0, ties = 0;
-  for (const answers of allAnswers()) {
-    total++;
-    const r = Q.score(make(answers));
-    if (r.tied) ties++; else counts[r.system]++;
-  }
-  for (const id of Q.SYSTEMS) assert.ok(counts[id] > 0, `${id} 從未出現`);
-  assert.ok(ties / total < 0.1, `同分比例 ${(ties / total * 100).toFixed(1)}%`);
-  test.diagnostic?.(JSON.stringify({ total, ties, counts }));
+  assert.equal(Q.decode('2' + '306000' + '0').ok, false, 'a tie that needs a choice must carry one');
+  assert.equal(Q.decode('2' + '306000' + '6').ok, false, 'the choice must be one of the candidates');
+  assert.equal(Q.decode('2' + '306000' + '1').ok, true);
+  assert.equal(Q.decode('2' + '103100' + '1').ok, false, 'no choice is allowed when there is no tie');
 });
